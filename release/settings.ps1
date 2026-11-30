@@ -25,6 +25,7 @@ $bindings = @(
   @{ key = 'attack_vk'; label = '공격키';           default = 17 },
   @{ key = 'jump_vk';   label = '점프키';           default = 18 },
   @{ key = 'attack_ms'; label = '공격 간격(ms)';    default = 700; numeric = $true },
+  @{ key = 'interact_vk'; label = '채집/상호작용키'; default = 90 },
   @{ key = 'stop_vk';   label = '전체 중지 단축키'; default = 0 }
 )
 
