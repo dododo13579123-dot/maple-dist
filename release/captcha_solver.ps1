@@ -860,6 +860,18 @@ while ($true) {
         if ($back -lt 8.0) {
           $cleared = $true
           Write-Host ("cleared with '{0}' (idle diff {1:N1})" -f $cand.Text, $back)
+          # 같은 패널을 다시 만나면 OCR 없이 알아보도록 표본을 저장한다.
+          $rt = Join-Path $Root 'build\rune_tool.exe'
+          if (Test-Path $rt -and (Test-Path $frame)) {
+            try {
+              $im = [System.Drawing.Bitmap]::FromFile($frame)
+              $bx = [int]($im.Width * 0.30); $by = [int]($im.Height * 0.08)
+              $bw = [int]($im.Width * 0.45); $bh = [int]($im.Height * 0.42)
+              $im.Dispose()
+              $nm = 'auto_' + (Get-Date -Format 'yyyyMMdd_HHmmss')
+              & $rt --save-patch $frame $bx $by $bw $bh $nm 2>$null | Out-Null
+            } catch { }
+          }
           Write-Metric 'event' 1 $glyphLen $ranked.Count $cand.Text 'cleared' $t0.ElapsedMilliseconds
           foreach ($s in $new) { [void]$script:BaseSet.Add($s) }
         } else {
