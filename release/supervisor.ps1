@@ -1,21 +1,30 @@
-﻿# supervisor.ps1 - run the macro, pause it for a captcha or a rune, resume it.
+﻿# supervisor.ps1 - one process that owns everything.
 #
-#   .\supervisor.ps1 -Macro maplebot.exe -Coord 0x70B17F9800 -Attack 17
+#   .\supervisor.ps1 -Macro maplebot.exe -Coord 0x70B17F9800 -Attack 17 -Interact 90
 #   .\supervisor.ps1 -Macro maplebot.exe -Dry -NoPatch
 #
-# Per event:
-#   captcha : suspend macro -> run the solver until the prompt is gone -> resume
-#   rune    : suspend macro -> hunt / approach / solve / return -> resume
+# Priority per loop:
+#   1. stop key  -> resume macro, exit
+#   2. captcha   -> suspend macro, solve, resume
+#   3. rune      -> suspend macro, hunt/solve/return, resume
+#   4. node      -> suspend macro, gather once, resume
+#   5. auto-learn (every LearnEveryMin) -> suspend macro, learn N s, resume
 #
-# settings.ini (written by settings.ps1) supplies stop_vk; pressing it resumes
-# the macro and exits the supervisor.
+# Everything it calls is a child process, so an update to any tool takes effect
+# without touching this script.
 
 param(
   [string]$Macro = "maplebot.exe",
   [string]$Coord = "",
   [int]$Attack = 0,
   [int]$Jump = 18,
+  [int]$Interact = 0,
   [int]$PollMs = 2000,
+  [int]$GatherEveryMs = 4000,
+  [int]$GatherTimeoutMs = 15000,
+  [switch]$AutoLearn,
+  [int]$LearnEveryMin = 10,
+  [int]$LearnSeconds = 20,
   [string]$Feed = "",
   [switch]$Dry,
   [switch]$NoPatch,
@@ -31,6 +40,7 @@ if (-not (Test-Path $procctl)) { $procctl = Join-Path $build 'procctl.exe' }
 $rune = Join-Path $build 'rune_tool.exe'
 $cap = Join-Path $root 'captcha_solver.ps1'
 $patch = Join-Path $root 'autopatch.exe'
+$iniPath = Join-Path $root 'settings.ini'
 
 Add-Type @"
 using System;
@@ -44,18 +54,52 @@ function Write-Log([string]$m) {
   Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $m)
 }
 
+# ---------------------------------------------------------------- settings --
+function Read-Setting([string]$key, [int]$fallback) {
+  if (-not (Test-Path $iniPath)) { return $fallback }
+  $line = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like "$key=*" } | Select-Object -First 1
+  if (-not $line) { return $fallback }
+  $v = 0
+  if ([int]::TryParse(($line -replace "$key=", '').Trim(), [ref]$v)) { return $v }
+  return $fallback
+}
+
+$stopVk = Read-Setting 'stop_vk' 0
+if ($Interact -eq 0) { $Interact = Read-Setting 'interact_vk' 0 }
+if ($Attack -eq 0) { $Attack = Read-Setting 'attack_vk' 0 }
+
+if ($Coord -eq '') {
+  if (Test-Path $iniPath) {
+    $cl = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'coord_addr=*' } | Select-Object -First 1
+    if ($cl) { $Coord = ($cl -replace 'coord_addr=', '').Trim() }
+  }
+}
+
+if ($AutoCalib -and $Coord -eq '') {
+  $mf = Join-Path $build 'memfind.exe'
+  if (Test-Path $mf) {
+    Write-Log 'auto-calibrating coordinate (memfind, ~20 s)'
+    $out = & $mf --pid 0 --type float 2>$null
+    $hit = $out | Select-String -Pattern '--track (0x[0-9A-Fa-f]+)' | Select-Object -First 1
+    if ($hit) {
+      $Coord = $hit.Matches[0].Groups[1].Value
+      Write-Log ("coord discovered: {0}" -f $Coord)
+      $lines = @()
+      if (Test-Path $iniPath) { $lines = @(Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -notlike 'coord_addr=*' }) }
+      $lines += ("coord_addr={0}" -f $Coord)
+      [IO.File]::WriteAllLines($iniPath, $lines, (New-Object Text.UTF8Encoding($false)))
+    } else {
+      Write-Log 'auto-calibration found nothing; screen-only mode'
+    }
+  }
+}
+
 if (-not $NoPatch -and $Feed -ne '' -and (Test-Path $patch)) {
   Write-Log "patch: $Feed"
   & $patch --base $Feed | ForEach-Object { Write-Log ("  " + $_) }
 }
 
-$stopVk = 0
-$iniPath = Join-Path $root 'settings.ini'
-if (Test-Path $iniPath) {
-  $line = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'stop_vk=*' }
-  if ($line) { $stopVk = [int](($line -replace 'stop_vk=', '').Trim()) }
-}
-
+# ---------------------------------------------------------------- macro ------
 function Get-MacroPid {
   $name = [IO.Path]::GetFileNameWithoutExtension($Macro)
   $pr = Get-Process -Name $name -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -93,80 +137,89 @@ function Test-RunePanel {
   return ($LASTEXITCODE -eq 0)
 }
 
-# Coordinate: settings.ini -> command line -> auto-discovery. memfind prints
-# exactly one confirm line, so the address can be parsed and stored without a
-# human copying it.
-if ($Coord -eq '' -and (Test-Path $iniPath)) {
-  $cl = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'coord_addr=*' }
-  if ($cl) { $Coord = ($cl -replace 'coord_addr=', '').Trim() }
+function Test-GatherNode {
+  if (-not (Test-Path $rune)) { return $false }
+  & $rune --pid 0 --gather-check 2>$null | Out-Null
+  return ($LASTEXITCODE -eq 0)
 }
-if ($AutoCalib -and $Coord -eq '') {
-  $mf = Join-Path $build 'memfind.exe'
-  if (Test-Path $mf) {
-    Write-Log 'auto-calibrating coordinate (memfind, ~20 s, character must be able to walk)'
-    $out = & $mf --pid 0 --type float 2>$null
-    $hit = $out | Select-String -Pattern '--track (0x[0-9A-Fa-f]+)' | Select-Object -First 1
-    if ($hit) {
-      $Coord = $hit.Matches[0].Groups[1].Value
-      Write-Log ("coord discovered: {0}" -f $Coord)
-      $lines = @()
-      if (Test-Path $iniPath) { $lines = @(Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -notlike 'coord_addr=*' }) }
-      $lines += ("coord_addr={0}" -f $Coord)
-      [IO.File]::WriteAllLines($iniPath, $lines, (New-Object Text.UTF8Encoding($false)))
-    } else {
-      Write-Log 'auto-calibration found nothing; screen-only mode'
-    }
-  }
+
+function Invoke-Child([string]$exe, [string[]]$childArgs, [int]$timeoutMs) {
+  $p = Start-Process -FilePath $exe -ArgumentList $childArgs -PassThru -WindowStyle Hidden
+  if ($timeoutMs -le 0) { $p.WaitForExit(); return }
+  $deadline = (Get-Date).AddMilliseconds($timeoutMs)
+  while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
+  if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue }
 }
-Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} stop_vk={4} dry={5}" -f `
-  $Macro, $Coord, $Attack, $Jump, $stopVk, [bool]$Dry)
+
+# ---------------------------------------------------------------- loop -------
+Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} interact={4} stop={5} learn={6} dry={7}" -f `
+  $Macro, $Coord, $Attack, $Jump, $Interact, $stopVk, [bool]$AutoLearn, [bool]$Dry)
+
+$lastGather = [datetime]::MinValue
+$lastLearn = Get-Date
 
 while ($true) {
   try {
     if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
       Write-Log 'stop key -> resuming macro and exiting'
-      $stopId = Get-MacroPid
-      if ($stopId -gt 0 -and (Test-Path $procctl)) { & $procctl resume ("pid:" + $stopId) | Out-Null }
+      $sid = Get-MacroPid
+      if ($sid -gt 0 -and (Test-Path $procctl)) { & $procctl resume ("pid:" + $sid) | Out-Null }
       exit 0
     }
 
     if (Test-Captcha) {
-      Write-Log 'captcha detected -> pausing macro'
+      Write-Log 'captcha -> pause'
       $id = Pause-Macro
-
-      $solver = $null
       if (-not $Dry) {
-        $solver = Start-Process -FilePath 'powershell' -PassThru -WindowStyle Hidden -ArgumentList (
-          '-NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $cap)
+        Invoke-Child 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $cap) 30000
       }
-      $deadline = (Get-Date).AddSeconds(30)
-      while ((Get-Date) -lt $deadline) {
-        Start-Sleep -Milliseconds 1500
-        if (-not (Test-Captcha)) { break }
-      }
-      if ($solver -ne $null) { Stop-Process -Id $solver.Id -Force -ErrorAction SilentlyContinue }
-
       Resume-Macro $id
-      Write-Log 'captcha handled -> macro resumed'
-      Start-Sleep -Milliseconds 800
+      Write-Log 'captcha done -> resume'
+      Start-Sleep -Milliseconds 700
       continue
     }
 
     if (Test-RunePanel) {
-      Write-Log 'rune panel detected -> pausing macro'
+      Write-Log 'rune panel -> pause'
       $id = Pause-Macro
-
-      $runeArgs = @('--pid', '0', '--auto', '--run-once', '--jump', "$Jump", '--attack', "$Attack")
-      if ($Coord -ne '') { $runeArgs += @('--coord', $Coord) }
       if (-not $Dry) {
-        & $rune $runeArgs
-      } else {
-        Write-Log 'dry: would run the rune cycle'
+        $ra = @('--pid', '0', '--auto', '--run-once', '--jump', "$Jump", '--attack', "$Attack")
+        if ($Coord -ne '') { $ra += @('--coord', $Coord) }
+        Invoke-Child $rune $ra 120000
       }
-
       Resume-Macro $id
-      Write-Log 'rune handled -> macro resumed'
-      Start-Sleep -Milliseconds 800
+      Write-Log 'rune done -> resume'
+      Start-Sleep -Milliseconds 700
+      continue
+    }
+
+    if (-not $Dry -and $GatherEveryMs -gt 0 -and
+        ((Get-Date) - $lastGather).TotalMilliseconds -ge $GatherEveryMs -and
+        (Test-GatherNode)) {
+      $lastGather = Get-Date
+      Write-Log 'node -> pause'
+      $id = Pause-Macro
+      if ($Interact -ne 0) {
+        Invoke-Child $rune @('--pid', '0', '--gather-once', '--interact', "$Interact") $GatherTimeoutMs
+      } else {
+        Write-Log 'interact key not set (settings.ps1 -> interact_vk)'
+      }
+      Resume-Macro $id
+      Write-Log 'node done -> resume'
+      Start-Sleep -Milliseconds 500
+      continue
+    }
+
+    if (-not $Dry -and $AutoLearn -and
+        ((Get-Date) - $lastLearn).TotalMinutes -ge $LearnEveryMin) {
+      $lastLearn = Get-Date
+      Write-Log ("auto-learn {0}s -> pause" -f $LearnSeconds)
+      $id = Pause-Macro
+      if ($Interact -ne 0) {
+        Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', '30', '--interact', "$Interact") ($LearnSeconds * 1000)
+      }
+      Resume-Macro $id
+      Write-Log 'auto-learn done -> resume'
       continue
     }
   } catch {
