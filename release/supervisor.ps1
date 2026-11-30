@@ -29,6 +29,7 @@ param(
   [string]$Feed = "",
   [switch]$Dry,
   [switch]$NoPatch,
+  [string]$Features = "captcha,rune,gather,learn",
   [switch]$AutoCalib
 )
 
@@ -207,6 +208,7 @@ $lastGather = [datetime]::MinValue
 $lastLearn = Get-Date
 $lastUpdate = Get-Date
 
+try { [IO.File]::WriteAllText((Join-Path $root 'pid.txt'), "$PID") } catch { }
 while ($true) {
   try {
     # heartbeat for the panel
@@ -224,7 +226,7 @@ while ($true) {
       [void](Invoke-SelfUpdate)
     }
 
-    if (Test-Captcha) {
+    if ($Features.Contains('captcha') -and (Test-Captcha)) {
       Write-Log 'captcha -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -236,7 +238,7 @@ while ($true) {
       continue
     }
 
-    if (Test-RunePanel) {
+    if ($Features.Contains('rune') -and (Test-RunePanel)) {
       Write-Log 'rune panel -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -250,7 +252,7 @@ while ($true) {
       continue
     }
 
-    if (-not $Dry -and $GatherEveryMs -gt 0 -and
+    if ($Features.Contains('gather') -and -not $Dry -and $GatherEveryMs -gt 0 -and
         ((Get-Date) - $lastGather).TotalMilliseconds -ge $GatherEveryMs -and
         (Test-GatherNode)) {
       $lastGather = Get-Date
@@ -267,7 +269,7 @@ while ($true) {
       continue
     }
 
-    if (-not $Dry -and $AutoLearn -and
+    if ($Features.Contains('learn') -and -not $Dry -and $AutoLearn -and
         ((Get-Date) - $lastLearn).TotalMinutes -ge $LearnEveryMin) {
       $lastLearn = Get-Date
 $lastUpdate = Get-Date
