@@ -165,6 +165,19 @@
         <div class="stat"><div class="lbl">⏱ 실행 시간</div><div class="val" id="statRuntime">00:00:00</div></div>
         <div class="stat"><div class="lbl">🔁 반복 횟수</div><div class="val" id="statLoops">0 회</div></div>
         <div class="stat"><div class="lbl">☕ 다음 휴식</div><div class="val" id="statRest">60 분</div></div>
+        <div class="stat"><div class="lbl">봇 상태</div><div class="val" id="statBot">-</div></div>
+      </div>
+
+      <div class="card">
+        <h3>봇 제어</h3>
+        <div class="row">
+          <label><input type="checkbox" id="featCaptcha" checked> 캡차</label>
+          <label><input type="checkbox" id="featRune" checked> 룬</label>
+          <label><input type="checkbox" id="featGather" checked> 채집</label>
+          <label><input type="checkbox" id="featLearn" checked> 학습</label>
+          <button class="btn" id="botStart">시작</button>
+          <button class="btn" id="botStop">중지</button>
+        </div>
       </div>
 
       <div class="grid2">
@@ -489,15 +502,15 @@ function applyStatus(s) {
 
 function botFeatures() {
   const f = [];
-  if (featCaptcha && featCaptcha.checked) f.push('captcha');
-  if (featRune && featRune.checked) f.push('rune');
-  if (featGather && featGather.checked) f.push('gather');
-  if (featLearn && featLearn.checked) f.push('learn');
+  if ($('featCaptcha') && $('featCaptcha').checked) f.push('captcha');
+  if ($('featRune') && $('featRune').checked) f.push('rune');
+  if ($('featGather') && $('featGather').checked) f.push('gather');
+  if ($('featLearn') && $('featLearn').checked) f.push('learn');
   return f.join(',');
 }
 
 function applyBot(b) {
-  const el = statBot;
+  const el = $('statBot');
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
@@ -505,8 +518,8 @@ function applyBot(b) {
 }
 
 if (bridge) {
-  if (botStart) botStart.addEventListener('click', () => post('botstart', { feat: botFeatures() }));
-  if (botStop) botStop.addEventListener('click', () => post('botstop', {}));
+  if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
@@ -680,15 +693,15 @@ $('btnHotkeyApply').onclick = () => {  const keys = {};
 
 function botFeatures() {
   const f = [];
-  if (featCaptcha && featCaptcha.checked) f.push('captcha');
-  if (featRune && featRune.checked) f.push('rune');
-  if (featGather && featGather.checked) f.push('gather');
-  if (featLearn && featLearn.checked) f.push('learn');
+  if ($('featCaptcha') && $('featCaptcha').checked) f.push('captcha');
+  if ($('featRune') && $('featRune').checked) f.push('rune');
+  if ($('featGather') && $('featGather').checked) f.push('gather');
+  if ($('featLearn') && $('featLearn').checked) f.push('learn');
   return f.join(',');
 }
 
 function applyBot(b) {
-  const el = statBot;
+  const el = $('statBot');
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
@@ -696,8 +709,8 @@ function applyBot(b) {
 }
 
 if (bridge) {
-  if (botStart) botStart.addEventListener('click', () => post('botstart', { feat: botFeatures() }));
-  if (botStop) botStop.addEventListener('click', () => post('botstop', {}));
+  if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
