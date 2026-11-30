@@ -522,7 +522,12 @@ function applyBot(b) {
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
-  el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+  const dot = v => v ? '●' : '○';
+  el.innerHTML =
+    '감시자 ' + dot(b.supervisor) + ' &nbsp; 매크로 ' + dot(b.macro) + ' &nbsp; 게임 ' + dot(b.msw) + ' &nbsp; 워치독 ' + dot(b.wd) +
+    '<br>좌표 ' + dot(b.coord) + ' &nbsp; 게임경로 ' + dot(b.gp) + ' &nbsp; 부활키 ' + (b.rvk || '-') + ' &nbsp; 알림 ' + dot(b.web) +
+    '<br>캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + ((b.learnC||0)+(b.learnG||0)) +
+    '<br>버전 ' + (b.version || '-');
   const st = $('statStats');
   if (st) st.textContent = '캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + (b.learn||0);
   const img = $('preview');
@@ -719,7 +724,12 @@ function applyBot(b) {
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
-  el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+  const dot = v => v ? '●' : '○';
+  el.innerHTML =
+    '감시자 ' + dot(b.supervisor) + ' &nbsp; 매크로 ' + dot(b.macro) + ' &nbsp; 게임 ' + dot(b.msw) + ' &nbsp; 워치독 ' + dot(b.wd) +
+    '<br>좌표 ' + dot(b.coord) + ' &nbsp; 게임경로 ' + dot(b.gp) + ' &nbsp; 부활키 ' + (b.rvk || '-') + ' &nbsp; 알림 ' + dot(b.web) +
+    '<br>캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + ((b.learnC||0)+(b.learnG||0)) +
+    '<br>버전 ' + (b.version || '-');
   const st = $('statStats');
   if (st) st.textContent = '캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + (b.learn||0);
   const img = $('preview');
