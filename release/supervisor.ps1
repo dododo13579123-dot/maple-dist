@@ -157,6 +157,27 @@ function Invoke-Child([string]$exe, [string[]]$childArgs, [int]$timeoutMs) {
 }
 
 # ---------------------------------------------------------------- loop -------
+# ---- 알림 / 지터 ----------------------------------------------------------
+$script:Webhook = ''
+if (Test-Path $iniPath) {
+  $w = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'webhook=*' } | Select-Object -First 1
+  if ($w) { $script:Webhook = (($w -replace 'webhook=', '').Trim()) }
+}
+
+function Send-Webhook([string]$text) {
+  if ([string]::IsNullOrWhiteSpace($script:Webhook)) { return }
+  try {
+    $body = @{ content = ("[MapleBot] " + $text); username = "MapleBot" } | ConvertTo-Json -Compress
+    Invoke-RestMethod -Uri $script:Webhook -Method Post -ContentType 'application/json' -Body $body -TimeoutSec 8 | Out-Null
+  } catch { }
+}
+
+function Jitter([int]$ms, [int]$pct = 20) {
+  if ($ms -le 0) { return 0 }
+  $spread = [int]($ms * $pct / 100)
+  if ($spread -le 0) { return $ms }
+  return ($ms + (Get-Random -Minimum (-$spread) -Maximum ($spread + 1)))
+}
 Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} interact={4} stop={5} learn={6} dry={7}" -f `
   $Macro, $Coord, $Attack, $Jump, $Interact, $stopVk, [bool]$AutoLearn, [bool]$Dry)
 
@@ -234,6 +255,7 @@ while ($true) {
       }
       Resume-Macro $id
       Write-Log 'captcha done -> resume'
+      Send-Webhook '캡차 처리 완료'
       Start-Sleep -Milliseconds 700
       continue
     }
@@ -248,6 +270,7 @@ while ($true) {
       }
       Resume-Macro $id
       Write-Log 'rune done -> resume'
+      Send-Webhook '룬 해제 완료'
       Start-Sleep -Milliseconds 700
       continue
     }
@@ -265,6 +288,7 @@ while ($true) {
       }
       Resume-Macro $id
       Write-Log 'node done -> resume'
+      Send-Webhook '채집 완료'
       Start-Sleep -Milliseconds 500
       continue
     }
