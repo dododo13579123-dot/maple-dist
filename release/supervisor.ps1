@@ -178,6 +178,20 @@ function Jitter([int]$ms, [int]$pct = 20) {
   if ($spread -le 0) { return $ms }
   return ($ms + (Get-Random -Minimum (-$spread) -Maximum ($spread + 1)))
 }
+# ---- 세션 통계 -----------------------------------------------------------
+$script:Stats = @{ start = (Get-Date -Format 'o'); captcha = 0; rune = 0; gather = 0; learn = 0 }
+function Save-Stats {
+  try {
+    $lines = @(
+      ("start=" + $script:Stats.start),
+      ("captcha=" + $script:Stats.captcha),
+      ("rune=" + $script:Stats.rune),
+      ("gather=" + $script:Stats.gather),
+      ("learn=" + $script:Stats.learn)
+    )
+    [IO.File]::WriteAllLines((Join-Path $root 'stats.txt'), $lines, (New-Object Text.UTF8Encoding($false)))
+  } catch { }
+}
 Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} interact={4} stop={5} learn={6} dry={7}" -f `
   $Macro, $Coord, $Attack, $Jump, $Interact, $stopVk, [bool]$AutoLearn, [bool]$Dry)
 
@@ -236,6 +250,7 @@ while ($true) {
     try { [IO.File]::WriteAllText((Join-Path $root 'status.txt'), (Get-Date -Format o)) } catch { }
 
     if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
+      Save-Stats
       Write-Log 'stop key -> resuming macro and exiting'
       $sid = Get-MacroPid
       if ($sid -gt 0 -and (Test-Path $procctl)) { & $procctl resume ("pid:" + $sid) | Out-Null }
@@ -254,6 +269,7 @@ while ($true) {
         Invoke-Child 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $cap) 30000
       }
       Resume-Macro $id
+      $script:Stats.captcha++; Save-Stats
       Write-Log 'captcha done -> resume'
       Send-Webhook '캡차 처리 완료'
       Start-Sleep -Milliseconds 700
@@ -269,6 +285,7 @@ while ($true) {
         Invoke-Child $rune $ra 120000
       }
       Resume-Macro $id
+      $script:Stats.rune++; Save-Stats
       Write-Log 'rune done -> resume'
       Send-Webhook '룬 해제 완료'
       Start-Sleep -Milliseconds 700
@@ -287,6 +304,7 @@ while ($true) {
         Write-Log 'interact key not set (settings.ps1 -> interact_vk)'
       }
       Resume-Macro $id
+      $script:Stats.gather++; Save-Stats
       Write-Log 'node done -> resume'
       Send-Webhook '채집 완료'
       Start-Sleep -Milliseconds 500
@@ -303,6 +321,7 @@ $lastUpdate = Get-Date
         Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', '30', '--interact', "$Interact") ($LearnSeconds * 1000)
       }
       Resume-Macro $id
+      $script:Stats.learn++; Save-Stats
       Write-Log 'auto-learn done -> resume'
       continue
     }
