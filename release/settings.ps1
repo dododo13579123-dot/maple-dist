@@ -1,4 +1,4 @@
-# settings.ps1 - bind keys by pressing them.
+﻿# settings.ps1 - bind keys by pressing them.
 #
 #   .\settings.ps1            # 처음부터 설정 (공격/점프/중지 단축키)
 #   .\settings.ps1 -Show      # 현재 값만 보기
