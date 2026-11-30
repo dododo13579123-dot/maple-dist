@@ -39,7 +39,7 @@ echo   some files could not be verified yet - they will retry automatically late
 
 :shortcuts
 echo [3/3] creating shortcuts...
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$ws=New-Object -ComObject WScript.Shell; $sc=$ws.CreateShortcut([Environment]::GetFolderPath('Startup')+'\MapleBot.lnk'); $sc.TargetPath='%DIR%\launch.cmd'; $sc.WorkingDirectory='%DIR%'; $sc.WindowStyle=7; $sc.Save(); $sc2=$ws.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\MapleBot.lnk'); $sc2.TargetPath='%DIR%\launch.cmd'; $sc2.WorkingDirectory='%DIR%'; $sc2.WindowStyle=7; $sc2.Save()"
+powershell -NoProfile -ExecutionPolicy Bypass -File "%DIR%\make-shortcuts.ps1"
 
 if exist "%DIR%\MANUAL.txt" start "" notepad "%DIR%\MANUAL.txt"
 if not defined MPL_NOLAUNCH start "" "%DIR%\launch.cmd"
