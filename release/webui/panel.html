@@ -177,6 +177,14 @@
           <label><input type="checkbox" id="featLearn" checked> 학습</label>
           <button class="btn" id="botStart">시작</button>
           <button class="btn" id="botStop">중지</button>
+          <button class="btn" id="botCalib">좌표 재탐색</button>
+          <button class="btn" id="botRollback">롤백</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <span id="statStats" style="font-size:12px;color:#8a8a8a">캡차 0 · 룬 0 · 채집 0 · 학습 0</span>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <img id="preview" src="preview.bmp" style="width:100%;max-width:480px;border-radius:8px;border:1px solid #2a2a2a">
         </div>
       </div>
 
@@ -515,11 +523,17 @@ function applyBot(b) {
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
   el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+  const st = $('statStats');
+  if (st) st.textContent = '캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + (b.learn||0);
+  const img = $('preview');
+  if (img) img.src = 'preview.bmp?t=' + Date.now();
 }
 
 if (bridge) {
   if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
+  if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
+  if ($('botRollback')) $('botRollback').addEventListener('click', () => post('botrollback', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
@@ -706,11 +720,17 @@ function applyBot(b) {
   const sup = b.supervisor ? '감시중' : '대기';
   const mac = b.macro ? '매크로ON' : '매크로OFF';
   el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+  const st = $('statStats');
+  if (st) st.textContent = '캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + (b.learn||0);
+  const img = $('preview');
+  if (img) img.src = 'preview.bmp?t=' + Date.now();
 }
 
 if (bridge) {
   if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
+  if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
+  if ($('botRollback')) $('botRollback').addEventListener('click', () => post('botrollback', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
