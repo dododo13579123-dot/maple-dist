@@ -96,7 +96,71 @@
               powershell -ExecutionPolicy Bypass -File "%LOCALAPPDATA%\MapleBot\uninstall-buyer.ps1" -RemoveFiles
 
 
-8. 주의
+8. 학습은 어떻게 되나 (가장 중요)
+-------------------------------------
+이 프로그램은 "한 번 가르치면 계속 알아보는" 방식입니다.
+학습은 두 가지가 있고, 둘 다 고객님 PC에서 자동으로 진행됩니다.
+
+[8-1] 캡차(거탐) 학습 - 자동
+  · 캡차가 뜨면 화면을 읽어서 풀어냅니다
+  · 푸는 데 성공한 순간, 그 패널 화면을 자동으로 저장합니다
+      저장 위치 : %LOCALAPPDATA%\MapleBot\captcha_templates\auto_날짜_시간.bin
+  · 다음에 같은 모양의 캡차가 뜨면 글자를 읽지 않고 바로 알아봅니다
+  · 사람이 아무것도 안 해도 됩니다 (개입 0회)
+
+  언제 처음 생기나?
+      → 실제로 캡차를 한 번 풀었을 때
+      → 그 전까지는 파일이 0개인 것이 정상입니다
+
+[8-2] 광석/약초(노드) 학습 - 자동
+  · supervisor 가 10분마다 20초 동안 학습을 돌립니다
+  · 캐릭터 근처의 물체에 상호작용 키를 눌러봅니다
+  · 눌렀더니 그 물체가 사라졌다 → 그게 채집 가능한 노드입니다
+      저장 위치 : %LOCALAPPDATA%\MapleBot\gather_templates\auto_날짜.bin
+  · 다음부터는 그 모양을 찾아가서 채집합니다
+
+  주의 : 학습 중에는 캐릭터가 잠깐 멈춥니다 (매크로 일시정지 후 재개)
+
+[8-3] 직접 가르치기 - 수동 (더 빠름)
+  자동 학습은 시간이 걸립니다. 빨리 끝내고 싶으면 직접 가르치세요.
+
+  1) 게임에서 광석/약초 앞에 서기
+  2) PowerShell 실행 후:
+       cd "$env:LOCALAPPDATA\MapleBot"
+       powershell -ExecutionPolicy Bypass -File .\learn.ps1
+  3) 노드에 마우스를 올리고 Enter  (한 번 누를 때마다 하나 저장)
+  4) 다 했으면 Enter 만 (빈 입력) → 학습 종료
+
+  캡차를 직접 가르치려면:
+       powershell -ExecutionPolicy Bypass -File .\learn.ps1 -Dir captcha_templates -Prefix captcha
+
+[8-4] 학습이 잘 되는지 확인
+  PowerShell 에 붙여넣기:
+
+    # 캡차 학습 개수
+    (Get-ChildItem "$env:LOCALAPPDATA\MapleBot\captcha_templates\auto_*.bin" -ErrorAction SilentlyContinue).Count
+
+    # 노드 학습 개수
+    (Get-ChildItem "$env:LOCALAPPDATA\MapleBot\gather_templates\auto_*.bin" -ErrorAction SilentlyContinue).Count
+
+  숫자가 1 이상이면 학습이 정상 동작 중입니다.
+  0 이면 아직 그 상황을 만나지 않은 것입니다 (고장 아님).
+
+[8-5] 학습 데이터는 어디에 저장되나
+  %LOCALAPPDATA%\MapleBot\captcha_templates\   ← 캡차 패널
+  %LOCALAPPDATA%\MapleBot\gather_templates\    ← 광석/약초
+
+  · 이 PC에만 저장됩니다 (다른 PC로 자동 전송되지 않음)
+  · 배포자가 미리 가르쳐 둔 것은 새 버전 배포 때 함께 내려옵니다
+
+[8-6] 학습이 안 될 때
+  · 캡차 학습 0개   → 캡차를 아직 한 번도 못 만난 상태
+  · 노드 학습 0개   → 그 맵에 광석/약초가 없거나, 학습 시간이 아직 안 됨
+  · 채집키 미설정    → settings.ps1 로 "채집/상호작용키" 지정 (기본 90 = Z)
+  · 게임이 전체화면  → 창 모드로 바꿔야 화면 인식이 됩니다
+
+
+9. 주의
 -------------------------------------
 · 게임 약관 위반에 해당할 수 있으며, 계정 제재 위험이 있습니다
 · 자동화 특성상 장시간 연속 실행보다 2~3시간마다 휴식을 권장합니다
