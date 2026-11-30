@@ -25,6 +25,7 @@ param(
   [switch]$AutoLearn,
   [int]$LearnEveryMin = 10,
   [int]$LearnSeconds = 20,
+  [int]$UpdateEveryMin = 30,
   [string]$Feed = "",
   [switch]$Dry,
   [switch]$NoPatch,
@@ -155,8 +156,53 @@ function Invoke-Child([string]$exe, [string[]]$childArgs, [int]$timeoutMs) {
 Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} interact={4} stop={5} learn={6} dry={7}" -f `
   $Macro, $Coord, $Attack, $Jump, $Interact, $stopVk, [bool]$AutoLearn, [bool]$Dry)
 
+function ConvertTo-Ver([string]$v) {
+  $n = @(0, 0, 0)
+  $parts = ($v -split '\.')
+  for ($i = 0; $i -lt 3 -and $i -lt $parts.Count; $i++) { $x = 0; [void][int]::TryParse($parts[$i], [ref]$x); $n[$i] = $x }
+  return $n
+}
+
+function Test-Newer([string]$feedVer, [string]$localVer) {
+  $a = ConvertTo-Ver $feedVer
+  $b = ConvertTo-Ver $localVer
+  for ($i = 0; $i -lt 3; $i++) {
+    if ($a[$i] -gt $b[$i]) { return $true }
+    if ($a[$i] -lt $b[$i]) { return $false }
+  }
+  return $false
+}
+
+function Get-LocalVersion {
+  $f = Join-Path $root 'version.txt'
+  if (Test-Path $f) { return (Get-Content $f -Raw).Trim() }
+  return ''
+}
+
+# 자동 업데이트: 피드 버전이 로컬보다 높으면 툴을 내리고 패치한 뒤 스스로 재시작.
+function Invoke-SelfUpdate {
+  if ($Feed -eq '' -or $Dry) { return $false }
+  try {
+    $m = Invoke-RestMethod -Uri ($Feed + 'manifest.json?t=' + [int](Get-Date -UFormat %s)) -TimeoutSec 20
+  } catch { return $false }
+  $fv = [string]$m.version
+  $lv = Get-LocalVersion
+  if ([string]::IsNullOrWhiteSpace($fv) -or [string]::IsNullOrWhiteSpace($lv)) { return $false }
+  if (-not (Test-Newer $fv $lv)) { return $false }
+
+  Write-Log ("update available: {0} -> {1}" -f $lv, $fv)
+  foreach ($n in @('rune_tool', 'geotam', 'memfind', 'keycapture', 'watch')) {
+    & taskkill /f /im "$n.exe" 2>$null | Out-Null
+  }
+  if (Test-Path $patch) { & $patch --base $Feed | ForEach-Object { Write-Log ("  " + $_) } }
+  $launch = Join-Path $root 'launch.cmd'
+  if (Test-Path $launch) { Start-Process -FilePath $launch -WindowStyle Minimized }
+  Write-Log 'restarting via launch.cmd'
+  exit 0
+}
 $lastGather = [datetime]::MinValue
 $lastLearn = Get-Date
+$lastUpdate = Get-Date
 
 while ($true) {
   try {
@@ -165,6 +211,11 @@ while ($true) {
       $sid = Get-MacroPid
       if ($sid -gt 0 -and (Test-Path $procctl)) { & $procctl resume ("pid:" + $sid) | Out-Null }
       exit 0
+    }
+
+    if (((Get-Date) - $lastUpdate).TotalMinutes -ge $UpdateEveryMin) {
+      $lastUpdate = Get-Date
+      [void](Invoke-SelfUpdate)
     }
 
     if (Test-Captcha) {
@@ -213,6 +264,7 @@ while ($true) {
     if (-not $Dry -and $AutoLearn -and
         ((Get-Date) - $lastLearn).TotalMinutes -ge $LearnEveryMin) {
       $lastLearn = Get-Date
+$lastUpdate = Get-Date
       Write-Log ("auto-learn {0}s -> pause" -f $LearnSeconds)
       $id = Pause-Macro
       if ($Interact -ne 0) {
