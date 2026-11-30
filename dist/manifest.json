@@ -1,7 +1,7 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "files": [
-    {"path": "autopatch.exe", "sha256": "a9377f872e679178824968c5e144d5ebed5447a66039ac182f87ad741da0f44f", "size": 246784},
+    {"path": "autopatch.exe", "sha256": "97190a5372575c7f5adf2cc9d3b4c890f8fb44211ae108c74a487ff533196664", "size": 247296},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "d4ee4c72fb4fa4f71a17cb9ed920f983df5d04857af120c2beef9c3a7e262672", "size": 34860},
     {"path": "launch.cmd", "sha256": "e238295cbc329acf42fa82f16fd356ebf7521191c5874ba8a13449951a527b0e", "size": 668},
