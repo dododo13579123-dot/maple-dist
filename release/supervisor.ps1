@@ -7,8 +7,8 @@
 #   captcha : suspend macro -> run the solver until the prompt is gone -> resume
 #   rune    : suspend macro -> hunt / approach / solve / return -> resume
 #
-# Suspending keeps the macro's state (unlike killing it), so the hunt continues
-# exactly where it stopped.
+# settings.ini (written by settings.ps1) supplies stop_vk; pressing it resumes
+# the macro and exits the supervisor.
 
 param(
   [string]$Macro = "maplebot.exe",
@@ -31,6 +31,14 @@ $rune = Join-Path $build 'rune_tool.exe'
 $cap = Join-Path $root 'captcha_solver.ps1'
 $patch = Join-Path $root 'autopatch.exe'
 
+Add-Type @"
+using System;
+using System.Runtime.InteropServices;
+public static class HotKey {
+  [DllImport("user32.dll")] public static extern short GetAsyncKeyState(int vk);
+}
+"@
+
 function Write-Log([string]$m) {
   Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $m)
 }
@@ -38,6 +46,13 @@ function Write-Log([string]$m) {
 if (-not $NoPatch -and $Feed -ne '' -and (Test-Path $patch)) {
   Write-Log "patch: $Feed"
   & $patch --base $Feed | ForEach-Object { Write-Log ("  " + $_) }
+}
+
+$stopVk = 0
+$iniPath = Join-Path $root 'settings.ini'
+if (Test-Path $iniPath) {
+  $line = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'stop_vk=*' }
+  if ($line) { $stopVk = [int](($line -replace 'stop_vk=', '').Trim()) }
 }
 
 function Get-MacroPid {
@@ -77,10 +92,18 @@ function Test-RunePanel {
   return ($LASTEXITCODE -eq 0)
 }
 
-Write-Log ("supervisor: macro={0} coord={1} attack={2} dry={3}" -f $Macro, $Coord, $Attack, [bool]$Dry)
+Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} stop_vk={4} dry={5}" -f `
+  $Macro, $Coord, $Attack, $Jump, $stopVk, [bool]$Dry)
 
 while ($true) {
   try {
+    if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
+      Write-Log 'stop key -> resuming macro and exiting'
+      $stopId = Get-MacroPid
+      if ($stopId -gt 0 -and (Test-Path $procctl)) { & $procctl resume ("pid:" + $stopId) | Out-Null }
+      exit 0
+    }
+
     if (Test-Captcha) {
       Write-Log 'captcha detected -> pausing macro'
       $id = Pause-Macro
