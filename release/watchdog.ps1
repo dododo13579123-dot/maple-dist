@@ -144,6 +144,7 @@ $reviveVk = [int](Get-Setting 'revive_vk' '13')
 
 while ($true) {
   $n++
+  try { [IO.File]::WriteAllText((Join-Path $root 'wd_heartbeat.txt'), (Get-Date -Format o)) } catch { }
 
   if (-not $NoPanel -and -not (PanelAlive)) {
     $exe = Join-Path $root 'maplebot.exe'
