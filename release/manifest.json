@@ -1,5 +1,5 @@
 {
-  "version": "1.7.7",
+  "version": "1.7.8",
   "files": [
     {"path": "autopatch.exe", "sha256": "32109cbedcdfdbd2e72f5051522802470890320f02a8925ed77c0bbbb477cd20", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -29,6 +29,6 @@
     {"path": "build/rune_tool.exe", "sha256": "d2e583da6982ccd43c26e92c63766bdff392182f0ee5ac91d75a01e6bc7e7349", "size": 286720},
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264},
-    {"path": "webui/panel.html", "sha256": "d3e0b15ea8a0d79353aa8fa26efb61c3c907e4c38affbfcb1f4cfbab558aad70", "size": 35952}
+    {"path": "webui/panel.html", "sha256": "da3640dc5ad35113c5f7dde0d44628c023ff514b61f74abb8aec2552d09c6ec9", "size": 36274}
   ]
 }
