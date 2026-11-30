@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
