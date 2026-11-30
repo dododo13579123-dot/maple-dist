@@ -1,10 +1,10 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "d4ee4c72fb4fa4f71a17cb9ed920f983df5d04857af120c2beef9c3a7e262672", "size": 34860},
-    {"path": "launch.cmd", "sha256": "cfa03e2b0c623e649b15e12102990c19185bb9986c52991ed982019cc81df18a", "size": 671},
+    {"path": "launch.cmd", "sha256": "f30639b449f15c1f3fd3d039540813a2ea28380528078711009862b17c1ddacf", "size": 749},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
     {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
     {"path": "supervisor.ps1", "sha256": "80361e7d82701fe2f02b420e91ae215886707de7769721922850e01be60d0d04", "size": 4009},
