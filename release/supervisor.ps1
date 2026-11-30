@@ -66,7 +66,10 @@ function Read-Setting([string]$key, [int]$fallback) {
 }
 
 $stopVk = Read-Setting 'stop_vk' 0
-if ($Interact -eq 0) { $Interact = Read-Setting 'interact_vk' 0 }
+if ($Jump -le 0) { $Jump = 18 }
+if ($Interact -le 0) { $Interact = Read-Setting 'interact_vk' 90 }
+if ($Interact -le 0) { $Interact = 90 }
+
 if ($Attack -eq 0) { $Attack = Read-Setting 'attack_vk' 0 }
 
 if ($Coord -eq '') {
