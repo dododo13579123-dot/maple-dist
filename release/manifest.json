@@ -1,13 +1,14 @@
 {
-  "version": "1.4.8",
+  "version": "1.5.0",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "0d22dd16c50a5a6a895a928e76f79068a1f32410f82910c5472d8f27c561065d", "size": 36103},
     {"path": "install-buyer.ps1", "sha256": "8bdeed98d5215b55da11eb3e405df870e7fb2708a771cc3e9e405cf1bc48225f", "size": 3071},
-    {"path": "launch.cmd", "sha256": "31d21478d084fa913be694c8c617042ee608735fa4733714cc5f9bd6b1cef465", "size": 906},
+    {"path": "launch.cmd", "sha256": "2e6ccab1521d9dcc497cfa83e84cba4fd5d999b621c17fd14d30b559fb3112e7", "size": 920},
     {"path": "learn.ps1", "sha256": "8c9d6c5cb85deccd048d7d024be03fe991eb655ea97db40f1dc99a5fbab1ee97", "size": 2959},
     {"path": "MANUAL.txt", "sha256": "7f890cb5b503f90f28cf94f1a83225b99a4955ffb2b0d1e839b290c10b862551", "size": 7573},
+    {"path": "maplebot.exe", "sha256": "4db7f5ff7aff6c39901e89c191fc1ae1f19fc4a20c5741be91993758ad11bc4f", "size": 258048},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
     {"path": "panel.ps1", "sha256": "0b8c2507adb090420584ef8d60798a584647f547ab9976a59b552720b8857a2e", "size": 3099},
     {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
@@ -25,6 +26,7 @@
     {"path": "build/rune_tool.exe", "sha256": "1685688f106c972d2327d761359af4cb3a6a4e9b5f9a5d41b7dd288b7e3f32bb", "size": 286720},
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264},
-    {"path": "gather_templates/test_node.bin", "sha256": "917cb73c5f3e5f7f5edbe387b0f714ed541d97045e6850785368c801a0c6248f", "size": 4104}
+    {"path": "gather_templates/test_node.bin", "sha256": "917cb73c5f3e5f7f5edbe387b0f714ed541d97045e6850785368c801a0c6248f", "size": 4104},
+    {"path": "webui/panel.html", "sha256": "5ba507d156b7c83a49d6f2ca4bb52d017ef946e5fe5a96dee8dff8921f2abdc8", "size": 31174}
   ]
 }
