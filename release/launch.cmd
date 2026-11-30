@@ -17,7 +17,5 @@ set JUMP=18
 set ATTACK=
 if exist supervisor.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "supervisor.ps1" -Macro maplebot.exe -Coord "%COORD%" -Attack "%ATTACK%" -Jump "%JUMP%" -AutoLearn -Feed %FEED%
 
-set PANEL=
-if exist panel.ps1 start "MapleBot Status" powershell -NoProfile -ExecutionPolicy Bypass -File "panel.ps1"
-
 if exist maplebot.exe start "" "maplebot.exe"
+if not exist maplebot.exe if exist panel.ps1 start "MapleBot Status" powershell -NoProfile -ExecutionPolicy Bypass -File "panel.ps1"
