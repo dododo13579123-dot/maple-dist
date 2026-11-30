@@ -95,6 +95,19 @@ function Test-CaptchaPrompt([string]$Text) {
   return $false
 }
 
+# Learned panels win: a template taught once still works if the wording or the
+# font changes. OCR stays as the fallback for a panel never seen before.
+function Test-CaptchaFast([string]$Text) {
+  $dir = Join-Path $Root 'captcha_templates'
+  if ((Test-Path $dir) -and (Get-ChildItem $dir -Filter *.bin -ErrorAction SilentlyContinue | Select-Object -First 1)) {
+    $rt = Join-Path $Root 'build\rune_tool.exe'
+    if (Test-Path $rt) {
+      & $rt --pid 0 --gather-check --check-dir $dir 2>$null | Out-Null
+      if ($LASTEXITCODE -eq 0) { return $true }
+    }
+  }
+  return (Test-CaptchaPrompt $Text)
+}
 function Get-GlyphSoup([string]$Text) {
   $s = $Text -replace '\s', ''
   foreach ($w in @('아래','이미지','안의','한글을','한글','차례대로','모두','입력해주세요','입력할','입력','해주세요','수있습니까','시작됩니다','시작','확인','취소','닫기','남은','시간')) {
@@ -718,7 +731,7 @@ if ($Once) {
   if (-not (Get-Frame $frame)) { Write-Host 'grab failed'; exit 4 }
   $png = Save-CropVariant $frame 'once' 1
   $text = Get-OcrText $png
-  $prompt = Test-CaptchaPrompt $text
+  $prompt = Test-CaptchaFast $text
   $t0.Stop()
   $soup = Get-GlyphSoup $text
   $lines = @(
@@ -751,7 +764,7 @@ while ($true) {
 
     $png = Save-CropVariant $frame 'sweep' 1
     $text = Get-OcrText $png
-    $prompt = Test-CaptchaPrompt $text
+    $prompt = Test-CaptchaFast $text
 
     if (-not $prompt) {
       $script:IdleHash = $hash
@@ -841,7 +854,7 @@ while ($true) {
       if (-not (Get-Frame $chk)) { continue }
       $chkPng = Save-CropVariant $chk 'check' 1
       $chkText = Get-OcrText $chkPng
-      if (-not (Test-CaptchaPrompt $chkText)) {
+      if (-not (Test-CaptchaFast $chkText)) {
         $chkHash = Get-CenterHash $chk
         $back = Get-HashDiff $idleRef $chkHash
         if ($back -lt 8.0) {
