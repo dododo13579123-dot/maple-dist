@@ -15,7 +15,7 @@ rem for a captcha or a rune and resumes it afterwards.
 set COORD=
 set JUMP=18
 set ATTACK=
-if exist supervisor.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "supervisor.ps1" -Macro macro.exe -Coord "%COORD%" -Attack "%ATTACK%" -Jump "%JUMP%" -AutoLearn -Feed %FEED%
+if exist watchdog.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "watchdog.ps1"
 
 if exist maplebot.exe start "" "maplebot.exe"
 if not exist maplebot.exe if exist panel.ps1 start "MapleBot Status" powershell -NoProfile -ExecutionPolicy Bypass -File "panel.ps1"
