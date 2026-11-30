@@ -1,11 +1,11 @@
 {
-  "version": "1.4.5",
+  "version": "1.4.6",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "0d22dd16c50a5a6a895a928e76f79068a1f32410f82910c5472d8f27c561065d", "size": 36103},
     {"path": "install-buyer.ps1", "sha256": "8bdeed98d5215b55da11eb3e405df870e7fb2708a771cc3e9e405cf1bc48225f", "size": 3071},
-    {"path": "launch.cmd", "sha256": "a9d20025405ab00db94f4c8c820f242aef7b93a1ac07153549117e43509475de", "size": 774},
+    {"path": "launch.cmd", "sha256": "90a8c00ddfbf7ec9924e38ac6c85085c9b5d9fbd380381db6bac8d2083c981d0", "size": 787},
     {"path": "learn.ps1", "sha256": "8c9d6c5cb85deccd048d7d024be03fe991eb655ea97db40f1dc99a5fbab1ee97", "size": 2959},
     {"path": "MANUAL.txt", "sha256": "7f890cb5b503f90f28cf94f1a83225b99a4955ffb2b0d1e839b290c10b862551", "size": 7573},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
@@ -14,7 +14,7 @@
     {"path": "settings.ps1", "sha256": "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e", "size": 4099},
     {"path": "Setup-OneFile.cmd", "sha256": "bfb761235ffbb53d8f67a89587b836166fee986ff6c9963563bcf5accfd90359", "size": 1662},
     {"path": "Setup.cmd", "sha256": "00b9f877339a54d7b342e2f618b02b036ab7a159d83c1b946139999d3b2b16af", "size": 711},
-    {"path": "supervisor.ps1", "sha256": "baf52ab2225d332e4cc703cfbe6c2fe8a36dc5c6855699419579d51083165315", "size": 9794},
+    {"path": "supervisor.ps1", "sha256": "49cb101b9a18858a9bec386c179c558f8795d0be48eea910e9686bd4e259b514", "size": 9868},
     {"path": "uninstall-buyer.ps1", "sha256": "eea03b63777a42739cbfa64f2c3ad7b17b9075d6b124f247e687d8936009d727", "size": 974},
     {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
