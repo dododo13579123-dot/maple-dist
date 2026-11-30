@@ -1,5 +1,5 @@
 {
-  "version": "1.7.6",
+  "version": "1.7.7",
   "files": [
     {"path": "autopatch.exe", "sha256": "32109cbedcdfdbd2e72f5051522802470890320f02a8925ed77c0bbbb477cd20", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -24,6 +24,7 @@
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
     {"path": "build/keycapture.exe", "sha256": "f2dcd2205c150df4d375ace9271edcb6556f1dfc683caae810d7ae85bab2b8e5", "size": 164864},
     {"path": "build/kstr.exe", "sha256": "0d0faf01e429b276029f82952141fac6e63b41d54a4c35d040a03a7bfe7b7d30", "size": 169472},
+    {"path": "build/macro.exe", "sha256": "0672507c5a988b61801c8dfc79e9ad94ded51677bf1c8919b4ddc869087945d7", "size": 333824},
     {"path": "build/memfind.exe", "sha256": "2509a4c77b5b99a3d17e43e3b76294367c87a8c76f988bfbd1be7a8997637706", "size": 186368},
     {"path": "build/rune_tool.exe", "sha256": "d2e583da6982ccd43c26e92c63766bdff392182f0ee5ac91d75a01e6bc7e7349", "size": 286720},
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
