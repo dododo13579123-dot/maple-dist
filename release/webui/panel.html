@@ -536,7 +536,11 @@ function applyBot(b) {
 }
 
 if (bridge) {
-  if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if ($('botStart')) $('botStart').addEventListener('click', () => {
+    post('botstart', { feat: botFeatures() });
+    // 기존 녹화 매크로 재생 기능을 그대로 사용한다.
+    if ($('btnMacroPlay')) setTimeout(() => $('btnMacroPlay').click(), 1500);
+  });
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
   if ($('botRollback')) $('botRollback').addEventListener('click', () => post('botrollback', {}));
@@ -738,7 +742,11 @@ function applyBot(b) {
 }
 
 if (bridge) {
-  if ($('botStart')) $('botStart').addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if ($('botStart')) $('botStart').addEventListener('click', () => {
+    post('botstart', { feat: botFeatures() });
+    // 기존 녹화 매크로 재생 기능을 그대로 사용한다.
+    if ($('btnMacroPlay')) setTimeout(() => $('btnMacroPlay').click(), 1500);
+  });
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
   if ($('botRollback')) $('botRollback').addEventListener('click', () => post('botrollback', {}));
