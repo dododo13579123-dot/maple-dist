@@ -1,11 +1,11 @@
 {
-  "version": "1.6.1",
+  "version": "1.6.2",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "0d22dd16c50a5a6a895a928e76f79068a1f32410f82910c5472d8f27c561065d", "size": 36103},
     {"path": "install-buyer.ps1", "sha256": "8bdeed98d5215b55da11eb3e405df870e7fb2708a771cc3e9e405cf1bc48225f", "size": 3071},
-    {"path": "launch.cmd", "sha256": "620e4891c2aba9440752dcffd8b8fac40176dd8927e5c9a503119b1a33d18085", "size": 917},
+    {"path": "launch.cmd", "sha256": "99dae6996d9c1b9131b8695ca6390f3df044b5694a59bf94c04cbce75b9f7107", "size": 821},
     {"path": "learn.ps1", "sha256": "8c9d6c5cb85deccd048d7d024be03fe991eb655ea97db40f1dc99a5fbab1ee97", "size": 2959},
     {"path": "MANUAL.txt", "sha256": "7f890cb5b503f90f28cf94f1a83225b99a4955ffb2b0d1e839b290c10b862551", "size": 7573},
     {"path": "maplebot.exe", "sha256": "301a333e064f2426657b11dd8c8f304d8a2578bf9a13904e6c67a06b6160d717", "size": 288768},
@@ -18,6 +18,7 @@
     {"path": "Setup.cmd", "sha256": "00b9f877339a54d7b342e2f618b02b036ab7a159d83c1b946139999d3b2b16af", "size": 711},
     {"path": "supervisor.ps1", "sha256": "9a6330d5867499fd48388447dcba94c0f275208e75b373408f5e14e785643eda", "size": 10267},
     {"path": "uninstall-buyer.ps1", "sha256": "eea03b63777a42739cbfa64f2c3ad7b17b9075d6b124f247e687d8936009d727", "size": 974},
+    {"path": "watchdog.ps1", "sha256": "892b6e401985ae8dda0b8ab38127645d957cb593e6264bacee5ec00c36295f93", "size": 2599},
     {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
     {"path": "build/keycapture.exe", "sha256": "f2dcd2205c150df4d375ace9271edcb6556f1dfc683caae810d7ae85bab2b8e5", "size": 164864},
