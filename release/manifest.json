@@ -1,5 +1,5 @@
 {
-  "version": "1.3.7",
+  "version": "1.3.8",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -10,16 +10,16 @@
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
     {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
     {"path": "release.ps1", "sha256": "2398f9438d64aed81de39e0ab77e95ba222eaa8c7c94f804ec21a684abb9fead", "size": 1365},
-    {"path": "settings.ps1", "sha256": "09edd2b6e81f159b0b644a3419e46fabae45a0525f449d75015e78c3150bc584", "size": 4023},
+    {"path": "settings.ps1", "sha256": "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e", "size": 4099},
     {"path": "Setup.cmd", "sha256": "00b9f877339a54d7b342e2f618b02b036ab7a159d83c1b946139999d3b2b16af", "size": 711},
-    {"path": "supervisor.ps1", "sha256": "1bd75f5573a0bc718dd0fca3f45380a44c0084f3c27fa88025fe3ba2fc01bffd", "size": 5987},
+    {"path": "supervisor.ps1", "sha256": "1f910d3c08b3f71ecc0c19fa5d109ba684f4fafebea69fd3a3f14190e4511454", "size": 7960},
     {"path": "uninstall-buyer.ps1", "sha256": "eea03b63777a42739cbfa64f2c3ad7b17b9075d6b124f247e687d8936009d727", "size": 974},
     {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
     {"path": "build/keycapture.exe", "sha256": "f2dcd2205c150df4d375ace9271edcb6556f1dfc683caae810d7ae85bab2b8e5", "size": 164864},
     {"path": "build/kstr.exe", "sha256": "0d0faf01e429b276029f82952141fac6e63b41d54a4c35d040a03a7bfe7b7d30", "size": 169472},
     {"path": "build/memfind.exe", "sha256": "2509a4c77b5b99a3d17e43e3b76294367c87a8c76f988bfbd1be7a8997637706", "size": 186368},
-    {"path": "build/rune_tool.exe", "sha256": "c3981e7fd39457c0921884a9e6288b80c8d076e42856960a63dab38c317d193d", "size": 258560},
+    {"path": "build/rune_tool.exe", "sha256": "d8bfb4484b0e037cadddca05efaaa9fdd705934be756a525465fe90cff2991c7", "size": 261632},
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264},
     {"path": "gather_templates/test_node.bin", "sha256": "917cb73c5f3e5f7f5edbe387b0f714ed541d97045e6850785368c801a0c6248f", "size": 4104}
