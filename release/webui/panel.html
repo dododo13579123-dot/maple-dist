@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -519,7 +519,9 @@ function botFeatures() {
   return f.join(',');
 }
 
+let lastBot = null;
 function applyBot(b) {
+  lastBot = b;
   const el = $('statBot');
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
@@ -540,7 +542,10 @@ if (bridge) {
   if ($('botStart')) $('botStart').addEventListener('click', () => {
     post('botstart', { feat: botFeatures() });
     // 기존 녹화 매크로 재생 기능을 그대로 사용한다.
-    if ($('btnMacroPlay')) setTimeout(() => $('btnMacroPlay').click(), 1500);
+    if ($('btnMacroPlay')) setTimeout(() => {
+      if (lastBot && lastBot.macro) { log('매크로 이미 실행 중 - 자동 재생 생략'); return; }
+      $('btnMacroPlay').click();
+    }, 1500);
   });
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
@@ -695,7 +700,7 @@ $('btnMacroPlay').onclick = () => {
   post('macroPlay', {
     map: $('macroPageMap').value,
     file,
-    loops: $('macroLoops').value || '1',
+    loops: $('macroLoops').value || '0',
     speed: $('macroSpeed').value || '1.0',
     jitter: $('macroJitter').value || '15'
   });
@@ -729,7 +734,9 @@ function botFeatures() {
   return f.join(',');
 }
 
+let lastBot = null;
 function applyBot(b) {
+  lastBot = b;
   const el = $('statBot');
   if (!el) return;
   const sup = b.supervisor ? '감시중' : '대기';
@@ -750,7 +757,10 @@ if (bridge) {
   if ($('botStart')) $('botStart').addEventListener('click', () => {
     post('botstart', { feat: botFeatures() });
     // 기존 녹화 매크로 재생 기능을 그대로 사용한다.
-    if ($('btnMacroPlay')) setTimeout(() => $('btnMacroPlay').click(), 1500);
+    if ($('btnMacroPlay')) setTimeout(() => {
+      if (lastBot && lastBot.macro) { log('매크로 이미 실행 중 - 자동 재생 생략'); return; }
+      $('btnMacroPlay').click();
+    }, 1500);
   });
   if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
   if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
