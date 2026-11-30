@@ -1,16 +1,18 @@
 {
-  "version": "1.0.3",
+  "version": "1.1.0",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "d4ee4c72fb4fa4f71a17cb9ed920f983df5d04857af120c2beef9c3a7e262672", "size": 34860},
     {"path": "launch.cmd", "sha256": "cfa03e2b0c623e649b15e12102990c19185bb9986c52991ed982019cc81df18a", "size": 671},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
+    {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
+    {"path": "supervisor.ps1", "sha256": "80361e7d82701fe2f02b420e91ae215886707de7769721922850e01be60d0d04", "size": 4009},
     {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
     {"path": "build/kstr.exe", "sha256": "0d0faf01e429b276029f82952141fac6e63b41d54a4c35d040a03a7bfe7b7d30", "size": 169472},
     {"path": "build/memfind.exe", "sha256": "2509a4c77b5b99a3d17e43e3b76294367c87a8c76f988bfbd1be7a8997637706", "size": 186368},
-    {"path": "build/rune_tool.exe", "sha256": "06213782567c41172a1854556cf8bb8c1cb45be7a094af9ba82a7e8444b16c5b", "size": 235520},
+    {"path": "build/rune_tool.exe", "sha256": "7f68aafe3cf5771bf7ce11b19d4e6c9b511b1b363fa10c5130c9af7b01e7975e", "size": 241152},
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264}
   ]
