@@ -52,6 +52,17 @@ public static class HotKey {
 }
 "@
 
+# ---- 단일 인스턴스 보장 ---------------------------------------------------
+$pidFile = Join-Path $root 'pid.txt'
+if (Test-Path $pidFile) {
+  $old = 0
+  [void][int]::TryParse(((Get-Content $pidFile -Raw) -replace '\s', ''), [ref]$old)
+  if ($old -gt 0 -and $old -ne $PID -and (Get-Process -Id $old -ErrorAction SilentlyContinue)) {
+    Write-Host ("supervisor already running (pid {0}) - exiting" -f $old)
+    exit 0
+  }
+}
+[IO.File]::WriteAllText($pidFile, "$PID")
 function Write-Log([string]$m) {
   Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $m)
 }
