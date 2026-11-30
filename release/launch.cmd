@@ -10,8 +10,10 @@ taskkill /f /im autopatch.exe >nul 2>&1
 
 if exist autopatch.exe autopatch.exe --base %FEED% >nul 2>&1
 
-if exist build\geotam.exe start "" /min "build\geotam.exe"
-if exist build\rune_tool.exe start "" /min "build\rune_tool.exe" --pid 0 --auto
-if exist captcha_solver.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "captcha_solver.ps1"
+rem One supervisor owns the macro: it patches at start, then pauses the macro
+rem for a captcha or a rune and resumes it afterwards.
+set COORD=
+set ATTACK=
+if exist supervisor.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "supervisor.ps1" -Macro maplebot.exe -Coord "%COORD%" -Attack "%ATTACK%" -Feed %FEED%
 
 if exist maplebot.exe start "" "maplebot.exe"
