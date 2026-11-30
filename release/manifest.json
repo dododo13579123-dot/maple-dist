@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "1.8.1",
   "files": [
     {"path": "autopatch.exe", "sha256": "99d0d2afe835ba0867d1fc8b0c8b80ca9938425591b295de7996e10755753c4d", "size": 251904},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -18,7 +18,7 @@
     {"path": "settings.ps1", "sha256": "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e", "size": 4099},
     {"path": "Setup-OneFile.cmd", "sha256": "66ce590ad17fd7555f92e3d24c285e13ee095e8f0fa7b394ca4fbbb68c9db341", "size": 1616},
     {"path": "Setup.cmd", "sha256": "00b9f877339a54d7b342e2f618b02b036ab7a159d83c1b946139999d3b2b16af", "size": 711},
-    {"path": "supervisor.ps1", "sha256": "182b167e2ded88789672cb2e4a6b928584830bad8404b8ca105f290c6704e0a2", "size": 12005},
+    {"path": "supervisor.ps1", "sha256": "79132ca3ca67397de1f2ac09cea835bae2345ce40e9fd299aaca13e0b979cdff", "size": 12479},
     {"path": "uninstall-buyer.ps1", "sha256": "eea03b63777a42739cbfa64f2c3ad7b17b9075d6b124f247e687d8936009d727", "size": 974},
     {"path": "watchdog.ps1", "sha256": "a7f28e8d149043ff2f2ff19201f336928a6dbe736117f41e8f682a95643e2925", "size": 6544},
     {"path": "build/geotam.exe", "sha256": "342c373d824640a9c219950be20d4870b8ddbf51427f0432c1f5b05122dc5887", "size": 236544},
