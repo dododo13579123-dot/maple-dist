@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -487,11 +487,22 @@ function applyStatus(s) {
   if (s.update) log(s.update);
 }
 
+function applyBot(b) {
+  const el = statBot;
+  if (!el) return;
+  const sup = b.supervisor ? '감시중' : '대기';
+  const mac = b.macro ? '매크로ON' : '매크로OFF';
+  el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+}
+
 if (bridge) {
+  setInterval(() => post('botstatus'), 4000);
+  post('botstatus');
   bridge.addEventListener('message', ev => {
     const m = ev.data;
     if (!m) return;
     if (m.type === 'status') applyStatus(m);
+    else if (m.type === 'botstatus') applyBot(m);
     else if (m.type === 'log') log(m.message);
   });
 } else {
@@ -656,7 +667,17 @@ $('btnHotkeyApply').onclick = () => {  const keys = {};
   post('hotkeys', keys);
 };
 
+function applyBot(b) {
+  const el = statBot;
+  if (!el) return;
+  const sup = b.supervisor ? '감시중' : '대기';
+  const mac = b.macro ? '매크로ON' : '매크로OFF';
+  el.textContent = sup + ' / ' + mac + ' / 학습 ' + ((b.learnC||0) + (b.learnG||0));
+}
+
 if (bridge) {
+  setInterval(() => post('botstatus'), 4000);
+  post('botstatus');
   bridge.addEventListener('message', ev => {
     const m = ev.data;
     if (!m || m.type !== 'macro') return;
