@@ -209,6 +209,9 @@ $lastUpdate = Get-Date
 
 while ($true) {
   try {
+    # heartbeat for the panel
+    try { [IO.File]::WriteAllText((Join-Path $root 'status.txt'), (Get-Date -Format o)) } catch { }
+
     if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
       Write-Log 'stop key -> resuming macro and exiting'
       $sid = Get-MacroPid
