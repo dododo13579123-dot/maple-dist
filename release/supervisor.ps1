@@ -18,7 +18,8 @@ param(
   [int]$PollMs = 2000,
   [string]$Feed = "",
   [switch]$Dry,
-  [switch]$NoPatch
+  [switch]$NoPatch,
+  [switch]$AutoCalib
 )
 
 $ErrorActionPreference = 'Continue'
@@ -92,6 +93,31 @@ function Test-RunePanel {
   return ($LASTEXITCODE -eq 0)
 }
 
+# Coordinate: settings.ini -> command line -> auto-discovery. memfind prints
+# exactly one confirm line, so the address can be parsed and stored without a
+# human copying it.
+if ($Coord -eq '' -and (Test-Path $iniPath)) {
+  $cl = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'coord_addr=*' }
+  if ($cl) { $Coord = ($cl -replace 'coord_addr=', '').Trim() }
+}
+if ($AutoCalib -and $Coord -eq '') {
+  $mf = Join-Path $build 'memfind.exe'
+  if (Test-Path $mf) {
+    Write-Log 'auto-calibrating coordinate (memfind, ~20 s, character must be able to walk)'
+    $out = & $mf --pid 0 --type float 2>$null
+    $hit = $out | Select-String -Pattern '--track (0x[0-9A-Fa-f]+)' | Select-Object -First 1
+    if ($hit) {
+      $Coord = $hit.Matches[0].Groups[1].Value
+      Write-Log ("coord discovered: {0}" -f $Coord)
+      $lines = @()
+      if (Test-Path $iniPath) { $lines = @(Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -notlike 'coord_addr=*' }) }
+      $lines += ("coord_addr={0}" -f $Coord)
+      [IO.File]::WriteAllLines($iniPath, $lines, (New-Object Text.UTF8Encoding($false)))
+    } else {
+      Write-Log 'auto-calibration found nothing; screen-only mode'
+    }
+  }
+}
 Write-Log ("supervisor: macro={0} coord={1} attack={2} jump={3} stop_vk={4} dry={5}" -f `
   $Macro, $Coord, $Attack, $Jump, $stopVk, [bool]$Dry)
 
