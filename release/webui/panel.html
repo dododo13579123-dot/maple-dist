@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -364,6 +364,7 @@
         <div class="row" style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn start" id="btnMacroPlay">▶ 재생 시작</button>
           <button class="btn stop" id="btnMacroStop">■ 정지</button>
+          <button class="btn stop" id="btnMacroConsole" style="flex:0 0 160px">콘솔 메뉴 열기</button>
         </div>
         <div class="row"><label>자동 순환</label>
           <input type="number" id="schedMinutes" value="60" min="1">
@@ -412,7 +413,7 @@ const $ = id => document.getElementById(id);
 // design work, it falls back to the local HTTP API.
 const bridge = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
 
-const PAGES = {macro:"Macro", log:"사용 기록"};
+const PAGES = {macro:"Macro", dash:"봇 제어", log:"사용 기록"};
 document.getElementById('pageTitle').textContent = PAGES.macro;
 
 // Nothing in the panel is meant to be dragged: no text selection, no image
@@ -700,8 +701,12 @@ $('btnMacroPlay').onclick = () => {
   });
 };
 
-$('btnLpdStart').onclick = () => {
-  log('거탐 감시 시작 요청');
+$('btnMacroConsole').onclick = () => {
+  log('콘솔 메뉴 열기: ' + $('macroPageMap').value);
+  post('macro', { map: $('macroPageMap').value });
+};
+
+$('btnLpdStart').onclick = () => {  log('거탐 감시 시작 요청');
   post('lpdStart', {});
 };
 $('btnLpdStop').onclick = () => {
@@ -773,4 +778,3 @@ fillMacroPage();
 </script>
 </body>
 </html>
-
