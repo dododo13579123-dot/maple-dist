@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "files": [
+    {"path": "autopatch.exe", "sha256": "ab48e12d5a4fbed404436230442548a1db63e6ba683e416b669b417e891a0522", "size": 246272},
+    {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
+    {"path": "captcha_solver.ps1", "sha256": "d4ee4c72fb4fa4f71a17cb9ed920f983df5d04857af120c2beef9c3a7e262672", "size": 34860},
+    {"path": "launch.cmd", "sha256": "e238295cbc329acf42fa82f16fd356ebf7521191c5874ba8a13449951a527b0e", "size": 668},
+    {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
+    {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
+    {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
+    {"path": "build/kstr.exe", "sha256": "0d0faf01e429b276029f82952141fac6e63b41d54a4c35d040a03a7bfe7b7d30", "size": 169472},
+    {"path": "build/memfind.exe", "sha256": "2509a4c77b5b99a3d17e43e3b76294367c87a8c76f988bfbd1be7a8997637706", "size": 186368},
+    {"path": "build/rune_tool.exe", "sha256": "06213782567c41172a1854556cf8bb8c1cb45be7a094af9ba82a7e8444b16c5b", "size": 235520},
+    {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
+    {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264}
+  ]
+}
