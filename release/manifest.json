@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.6.1",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -27,6 +27,6 @@
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264},
     {"path": "gather_templates/test_node.bin", "sha256": "917cb73c5f3e5f7f5edbe387b0f714ed541d97045e6850785368c801a0c6248f", "size": 4104},
-    {"path": "webui/panel.html", "sha256": "2df7563456bba3171a420102e39f11c45555327119ac26ea4a3f5865b0847249", "size": 32827}
+    {"path": "webui/panel.html", "sha256": "d5bfadfa490ead3934ff95a6f48812b8e3a9421e86956d6621380bd46cdfe956", "size": 33602}
   ]
 }
