@@ -1,7 +1,7 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "files": [
-    {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
+    {"path": "autopatch.exe", "sha256": "32109cbedcdfdbd2e72f5051522802470890320f02a8925ed77c0bbbb477cd20", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "0d22dd16c50a5a6a895a928e76f79068a1f32410f82910c5472d8f27c561065d", "size": 36103},
     {"path": "install-buyer.ps1", "sha256": "8bdeed98d5215b55da11eb3e405df870e7fb2708a771cc3e9e405cf1bc48225f", "size": 3071},
