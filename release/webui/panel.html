@@ -487,6 +487,15 @@ function applyStatus(s) {
   if (s.update) log(s.update);
 }
 
+function botFeatures() {
+  const f = [];
+  if (featCaptcha && featCaptcha.checked) f.push('captcha');
+  if (featRune && featRune.checked) f.push('rune');
+  if (featGather && featGather.checked) f.push('gather');
+  if (featLearn && featLearn.checked) f.push('learn');
+  return f.join(',');
+}
+
 function applyBot(b) {
   const el = statBot;
   if (!el) return;
@@ -496,6 +505,8 @@ function applyBot(b) {
 }
 
 if (bridge) {
+  if (botStart) botStart.addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if (botStop) botStop.addEventListener('click', () => post('botstop', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
@@ -667,6 +678,15 @@ $('btnHotkeyApply').onclick = () => {  const keys = {};
   post('hotkeys', keys);
 };
 
+function botFeatures() {
+  const f = [];
+  if (featCaptcha && featCaptcha.checked) f.push('captcha');
+  if (featRune && featRune.checked) f.push('rune');
+  if (featGather && featGather.checked) f.push('gather');
+  if (featLearn && featLearn.checked) f.push('learn');
+  return f.join(',');
+}
+
 function applyBot(b) {
   const el = statBot;
   if (!el) return;
@@ -676,6 +696,8 @@ function applyBot(b) {
 }
 
 if (bridge) {
+  if (botStart) botStart.addEventListener('click', () => post('botstart', { feat: botFeatures() }));
+  if (botStop) botStop.addEventListener('click', () => post('botstop', {}));
   setInterval(() => post('botstatus'), 4000);
   post('botstatus');
   bridge.addEventListener('message', ev => {
