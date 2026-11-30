@@ -119,7 +119,7 @@ function Test-DeathScreen {
     if (-not (Test-Path $txt)) { return $false }
     $s = ((Get-Content $txt -Raw -Encoding utf8) -replace '\s', '')
     Remove-Item $bmp -Force -ErrorAction SilentlyContinue
-    return ($s -match '부활|REVIVE|마을로|확인')
+    return ($s -match '부활|REVIVE|마을로')
   } catch {
     return $false
   }
