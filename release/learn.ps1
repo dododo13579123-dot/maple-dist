@@ -12,6 +12,7 @@
 param(
   [int]$Size = 64,
   [string]$Prefix = "node",
+  [string]$Dir = "gather_templates",
   [switch]$Publish,
   [string]$Version = "",
   [switch]$Test
@@ -21,7 +22,7 @@ $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $build = Join-Path $root 'build'
 $rune = Join-Path $build 'rune_tool.exe'
-$tplDir = Join-Path $root 'gather_templates'
+$tplDir = Join-Path $root $Dir
 New-Item -ItemType Directory -Force -Path $tplDir | Out-Null
 
 Add-Type @"
