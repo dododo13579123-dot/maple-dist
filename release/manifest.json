@@ -1,14 +1,15 @@
 {
-  "version": "1.4.6",
+  "version": "1.4.7",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
     {"path": "captcha_solver.ps1", "sha256": "0d22dd16c50a5a6a895a928e76f79068a1f32410f82910c5472d8f27c561065d", "size": 36103},
     {"path": "install-buyer.ps1", "sha256": "8bdeed98d5215b55da11eb3e405df870e7fb2708a771cc3e9e405cf1bc48225f", "size": 3071},
-    {"path": "launch.cmd", "sha256": "90a8c00ddfbf7ec9924e38ac6c85085c9b5d9fbd380381db6bac8d2083c981d0", "size": 787},
+    {"path": "launch.cmd", "sha256": "ec410756229d1fc75a85299219d49e12dc5d738aac2baa0701cbc70084995f89", "size": 904},
     {"path": "learn.ps1", "sha256": "8c9d6c5cb85deccd048d7d024be03fe991eb655ea97db40f1dc99a5fbab1ee97", "size": 2959},
     {"path": "MANUAL.txt", "sha256": "7f890cb5b503f90f28cf94f1a83225b99a4955ffb2b0d1e839b290c10b862551", "size": 7573},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
+    {"path": "panel.ps1", "sha256": "0b8c2507adb090420584ef8d60798a584647f547ab9976a59b552720b8857a2e", "size": 3099},
     {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
     {"path": "release.ps1", "sha256": "2398f9438d64aed81de39e0ab77e95ba222eaa8c7c94f804ec21a684abb9fead", "size": 1365},
     {"path": "settings.ps1", "sha256": "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e", "size": 4099},
