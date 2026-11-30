@@ -13,8 +13,8 @@ if exist autopatch.exe autopatch.exe --base %FEED% >nul 2>&1
 rem One supervisor owns the macro: it patches at start, then pauses the macro
 rem for a captcha or a rune and resumes it afterwards.
 set COORD=
-set JUMP=
+set JUMP=18
 set ATTACK=
-if exist supervisor.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "supervisor.ps1" -Macro maplebot.exe -Coord "%COORD%" -Attack "%ATTACK%" -Jump "%JUMP%" -Feed %FEED%
+if exist supervisor.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "supervisor.ps1" -Macro maplebot.exe -Coord "%COORD%" -Attack "%ATTACK%" -Jump "%JUMP%" -AutoLearn -Feed %FEED%
 
 if exist maplebot.exe start "" "maplebot.exe"
