@@ -1,0 +1,127 @@
+﻿# supervisor.ps1 - run the macro, pause it for a captcha or a rune, resume it.
+#
+#   .\supervisor.ps1 -Macro maplebot.exe -Coord 0x70B17F9800 -Attack 17
+#   .\supervisor.ps1 -Macro maplebot.exe -Dry -NoPatch
+#
+# Per event:
+#   captcha : suspend macro -> run the solver until the prompt is gone -> resume
+#   rune    : suspend macro -> hunt / approach / solve / return -> resume
+#
+# Suspending keeps the macro's state (unlike killing it), so the hunt continues
+# exactly where it stopped.
+
+param(
+  [string]$Macro = "maplebot.exe",
+  [string]$Coord = "",
+  [int]$Attack = 0,
+  [int]$Jump = 18,
+  [int]$PollMs = 2000,
+  [string]$Feed = "",
+  [switch]$Dry,
+  [switch]$NoPatch
+)
+
+$ErrorActionPreference = 'Continue'
+$root = $PSScriptRoot
+$build = Join-Path $root 'build'
+
+$procctl = Join-Path $root 'procctl.exe'
+if (-not (Test-Path $procctl)) { $procctl = Join-Path $build 'procctl.exe' }
+$rune = Join-Path $build 'rune_tool.exe'
+$cap = Join-Path $root 'captcha_solver.ps1'
+$patch = Join-Path $root 'autopatch.exe'
+
+function Write-Log([string]$m) {
+  Write-Host ("[{0:HH:mm:ss}] {1}" -f (Get-Date), $m)
+}
+
+if (-not $NoPatch -and $Feed -ne '' -and (Test-Path $patch)) {
+  Write-Log "patch: $Feed"
+  & $patch --base $Feed | ForEach-Object { Write-Log ("  " + $_) }
+}
+
+function Get-MacroPid {
+  $name = [IO.Path]::GetFileNameWithoutExtension($Macro)
+  $pr = Get-Process -Name $name -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($pr) { return $pr.Id }
+  return 0
+}
+
+function Pause-Macro {
+  if ($Dry) { Write-Log 'dry: would suspend'; return 0 }
+  $id = Get-MacroPid
+  if ($id -eq 0) { Write-Log ("macro '{0}' not running" -f $Macro); return 0 }
+  if (Test-Path $procctl) { & $procctl suspend ("pid:" + $id) | Out-Null }
+  return $id
+}
+
+function Resume-Macro([int]$id) {
+  if ($Dry) { Write-Log 'dry: would resume'; return }
+  if ($id -le 0) { return }
+  if (Test-Path $procctl) { & $procctl resume ("pid:" + $id) | Out-Null }
+}
+
+function Test-Captcha {
+  if (-not (Test-Path $cap)) { return $false }
+  $report = Join-Path $root 'captcha_once.txt'
+  Remove-Item $report -Force -ErrorAction SilentlyContinue
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $cap -Once 2>$null | Out-Null
+  if (-not (Test-Path $report)) { return $false }
+  $line = Get-Content $report -Encoding utf8 | Where-Object { $_ -like 'prompt=*' }
+  return ($line -eq 'prompt=True')
+}
+
+function Test-RunePanel {
+  if (-not (Test-Path $rune)) { return $false }
+  & $rune --pid 0 --once 2>$null | Out-Null
+  return ($LASTEXITCODE -eq 0)
+}
+
+Write-Log ("supervisor: macro={0} coord={1} attack={2} dry={3}" -f $Macro, $Coord, $Attack, [bool]$Dry)
+
+while ($true) {
+  try {
+    if (Test-Captcha) {
+      Write-Log 'captcha detected -> pausing macro'
+      $id = Pause-Macro
+
+      $solver = $null
+      if (-not $Dry) {
+        $solver = Start-Process -FilePath 'powershell' -PassThru -WindowStyle Hidden -ArgumentList (
+          '-NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $cap)
+      }
+      $deadline = (Get-Date).AddSeconds(30)
+      while ((Get-Date) -lt $deadline) {
+        Start-Sleep -Milliseconds 1500
+        if (-not (Test-Captcha)) { break }
+      }
+      if ($solver -ne $null) { Stop-Process -Id $solver.Id -Force -ErrorAction SilentlyContinue }
+
+      Resume-Macro $id
+      Write-Log 'captcha handled -> macro resumed'
+      Start-Sleep -Milliseconds 800
+      continue
+    }
+
+    if (Test-RunePanel) {
+      Write-Log 'rune panel detected -> pausing macro'
+      $id = Pause-Macro
+
+      $runeArgs = @('--pid', '0', '--auto', '--run-once', '--jump', "$Jump", '--attack', "$Attack")
+      if ($Coord -ne '') { $runeArgs += @('--coord', $Coord) }
+      if (-not $Dry) {
+        & $rune $runeArgs
+      } else {
+        Write-Log 'dry: would run the rune cycle'
+      }
+
+      Resume-Macro $id
+      Write-Log 'rune handled -> macro resumed'
+      Start-Sleep -Milliseconds 800
+      continue
+    }
+  } catch {
+    Write-Log ("error: " + $_.Exception.Message)
+  }
+  Start-Sleep -Milliseconds $PollMs
+}
