@@ -1,5 +1,5 @@
 {
-  "version": "1.5.2",
+  "version": "1.6.0",
   "files": [
     {"path": "autopatch.exe", "sha256": "b295cc07480ff74f8fc239e603b655c980179374e7dae31c5e6e1b4e7da788bc", "size": 251392},
     {"path": "bootstrap.ps1", "sha256": "015068ff6b5fc525dfe8258101467575022aae2cefcb638e1024f7463bc9e9a1", "size": 3146},
@@ -8,7 +8,7 @@
     {"path": "launch.cmd", "sha256": "620e4891c2aba9440752dcffd8b8fac40176dd8927e5c9a503119b1a33d18085", "size": 917},
     {"path": "learn.ps1", "sha256": "8c9d6c5cb85deccd048d7d024be03fe991eb655ea97db40f1dc99a5fbab1ee97", "size": 2959},
     {"path": "MANUAL.txt", "sha256": "7f890cb5b503f90f28cf94f1a83225b99a4955ffb2b0d1e839b290c10b862551", "size": 7573},
-    {"path": "maplebot.exe", "sha256": "9a3bcb7b347d679b5c7423ea8a23680e4af961364bae17e61602548b5517f994", "size": 276480},
+    {"path": "maplebot.exe", "sha256": "301a333e064f2426657b11dd8c8f304d8a2578bf9a13904e6c67a06b6160d717", "size": 288768},
     {"path": "ocr.ps1", "sha256": "cdb937a44aa4e228adc560b7103f9ae7d4f4755d293eb5dc2ccbc57c7aa3b339", "size": 1925},
     {"path": "panel.ps1", "sha256": "0b8c2507adb090420584ef8d60798a584647f547ab9976a59b552720b8857a2e", "size": 3099},
     {"path": "procctl.exe", "sha256": "d073026e1a438cc252a895b20dd34d3454d26db5a5f28cf8cfe5b0597b674c95", "size": 179712},
@@ -16,7 +16,7 @@
     {"path": "settings.ps1", "sha256": "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e", "size": 4099},
     {"path": "Setup-OneFile.cmd", "sha256": "bfb761235ffbb53d8f67a89587b836166fee986ff6c9963563bcf5accfd90359", "size": 1662},
     {"path": "Setup.cmd", "sha256": "00b9f877339a54d7b342e2f618b02b036ab7a159d83c1b946139999d3b2b16af", "size": 711},
-    {"path": "supervisor.ps1", "sha256": "2aa175c12c458307a8d44115ad0b6a28971e387031e2ceeeff7b78569966b24a", "size": 9999},
+    {"path": "supervisor.ps1", "sha256": "9a6330d5867499fd48388447dcba94c0f275208e75b373408f5e14e785643eda", "size": 10267},
     {"path": "uninstall-buyer.ps1", "sha256": "eea03b63777a42739cbfa64f2c3ad7b17b9075d6b124f247e687d8936009d727", "size": 974},
     {"path": "build/geotam.exe", "sha256": "a0b289102c382c5ce51265335dbcac99553b58dbd4858f26d6db990c4bd6868f", "size": 235520},
     {"path": "build/grab.exe", "sha256": "d3518cba210196b45167629be935bc68cdc9b4b815e4c11106c9bb42ff29e3c6", "size": 168448},
@@ -27,6 +27,6 @@
     {"path": "build/utype.exe", "sha256": "cacf37851ee4688d803ba0fda966d2d1765effb0b051e10db2ef76e1a3a61e14", "size": 135680},
     {"path": "build/watch.exe", "sha256": "01db795b9f5325547d95ff8bd00f3a9f78ea3a9213a813c14c787238f775b094", "size": 203264},
     {"path": "gather_templates/test_node.bin", "sha256": "917cb73c5f3e5f7f5edbe387b0f714ed541d97045e6850785368c801a0c6248f", "size": 4104},
-    {"path": "webui/panel.html", "sha256": "f048e3a3509a1cb65482eebceae9d910a4e073a2ea2271cd149187f4622554bc", "size": 31887}
+    {"path": "webui/panel.html", "sha256": "2df7563456bba3171a420102e39f11c45555327119ac26ea4a3f5865b0847249", "size": 32827}
   ]
 }
