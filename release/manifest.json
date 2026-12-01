@@ -1,5 +1,5 @@
 {
-    "version":  "1.8.4",
+    "version":  "1.8.5",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -98,13 +98,13 @@
                   },
                   {
                       "path":  "make-shortcuts.ps1",
-                      "sha256":  "c5a2a7dfb79ac038fd316b92ca5e7aa35dd65487c0bda8a475ea88a15484443d",
-                      "size":  1536
+                      "sha256":  "9c2e6f03ca9f499309896c66e1a545018b0f9da600c58b33c932021f595433ff",
+                      "size":  2066
                   },
                   {
                       "path":  "MANUAL.txt",
-                      "sha256":  "0d89cc9d5556063069b664f8ac0a3e1bad5c0521bb730c8243edc36c971ee698",
-                      "size":  7592
+                      "sha256":  "00ac48dc7dd60f498cd20df654130aba25aa6d422a4054e9cdb67f55061ddaed",
+                      "size":  8344
                   },
                   {
                       "path":  "maplebot.exe",
@@ -117,9 +117,19 @@
                       "size":  1925
                   },
                   {
+                      "path":  "panel.cmd",
+                      "sha256":  "c72da2d779fca4a19f69e44526ca97fef127c303ad57c334cfac7ce0d753f188",
+                      "size":  163
+                  },
+                  {
                       "path":  "panel.ps1",
                       "sha256":  "0b8c2507adb090420584ef8d60798a584647f547ab9976a59b552720b8857a2e",
                       "size":  3099
+                  },
+                  {
+                      "path":  "panel-gui.ps1",
+                      "sha256":  "bb053808af2214f9db89a4e36f249d6fafa6c38c7a40cc9d08b6bf5364c3ea4c",
+                      "size":  17785
                   },
                   {
                       "path":  "procctl.exe",

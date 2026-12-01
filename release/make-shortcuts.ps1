@@ -41,6 +41,20 @@ if ($desktop) {
 }
 
 # 예전 이름 바로가기 정리
+# 패널 바로가기 (panel-gui.ps1)
+$panelScript = Join-Path $InstallDir 'panel-gui.ps1'
+if ((Test-Path $panelScript) -and $desktop) {
+  $lnk2 = Join-Path $desktop ($Name + ' 패널.lnk')
+  $sc2 = $ws.CreateShortcut($lnk2)
+  $sc2.TargetPath = 'powershell.exe'
+  $sc2.Arguments = '-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $panelScript + '"'
+  $sc2.WorkingDirectory = $InstallDir
+  $sc2.WindowStyle = 7
+  $sc2.Description = $Name + ' panel'
+  $sc2.Save()
+  Write-Host ("패널 바로가기: " + $lnk2)
+}
+
 foreach ($old in @('MapleBot.lnk', '메이플스토리 매크로.lnk', '메이플매크로 (2).lnk')) {
   foreach ($dir in @($startupDir, $desktop)) {
     if ($dir) {
