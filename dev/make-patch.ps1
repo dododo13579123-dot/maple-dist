@@ -44,12 +44,20 @@ Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $stage | Out-Null
 Copy-Item $exe (Join-Path $stage 'MapleusTool.exe')
 
+$files = @((Get-Item (Join-Path $stage 'MapleusTool.exe')))
+$ocr = Join-Path $root 'ocr.ps1'
+if (Test-Path $ocr) {
+    Copy-Item $ocr (Join-Path $stage 'ocr.ps1') -Force
+    $files += (Get-Item (Join-Path $stage 'ocr.ps1'))
+}
+
 $list = @()
-$f = Get-Item (Join-Path $stage 'MapleusTool.exe')
-$list += [pscustomobject]@{
-    path   = $f.Name
-    sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
-    size   = [int]$f.Length
+foreach ($f in $files) {
+    $list += [pscustomobject]@{
+        path   = $f.Name
+        sha256 = (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower()
+        size   = [int]$f.Length
+    }
 }
 $json = [ordered]@{ version = $Version; files = $list }
 $jsonText = ($json | ConvertTo-Json -Depth 4)
@@ -58,12 +66,11 @@ $jsonText = ($json | ConvertTo-Json -Depth 4)
 Write-Host ''
 Write-Host 'staged:'
 Write-Host ('  ' + $stage)
-Write-Host ('  exe  ' + $f.Length + ' bytes')
-Write-Host ('  sha  ' + $list[0].sha256)
+foreach ($l in $list) { Write-Host ('  ' + $l.path + '  ' + $l.size + ' bytes  ' + $l.sha256) }
 Write-Host ''
 Write-Host 'next steps (about 1 minute):'
 Write-Host '  1) https://github.com/dododo13579123-dot/maple-dist/upload/main/release'
-Write-Host '  2) drag the two files above into the page and commit'
+Write-Host '  2) drag ALL files from that folder into the page and commit'
 Write-Host '  3) running apps update automatically on next check (startup / 3h)'
 Write-Host ('  4) local copy: copy the exe to %LOCALAPPDATA%\MapleusMacro to update this PC now')
 
