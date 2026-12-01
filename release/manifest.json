@@ -1,5 +1,5 @@
 {
-    "version":  "1.8.8",
+    "version":  "1.9.0",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -98,13 +98,13 @@
                   },
                   {
                       "path":  "make-shortcuts.ps1",
-                      "sha256":  "9c2e6f03ca9f499309896c66e1a545018b0f9da600c58b33c932021f595433ff",
-                      "size":  2066
+                      "sha256":  "d16ed4cf976af7eee9c34bfdc65928308393c06fdb9b3c92fff1d3b403be749e",
+                      "size":  2120
                   },
                   {
                       "path":  "MANUAL.txt",
-                      "sha256":  "00ac48dc7dd60f498cd20df654130aba25aa6d422a4054e9cdb67f55061ddaed",
-                      "size":  8344
+                      "sha256":  "c96a02de3cae1b179a3284339b0efe94f8f148505dae6f9ccbc1ae3d985a22e1",
+                      "size":  9036
                   },
                   {
                       "path":  "maplebot.exe",
@@ -122,14 +122,9 @@
                       "size":  163
                   },
                   {
-                      "path":  "panel.ps1",
-                      "sha256":  "0b8c2507adb090420584ef8d60798a584647f547ab9976a59b552720b8857a2e",
-                      "size":  3099
-                  },
-                  {
                       "path":  "panel-gui.ps1",
-                      "sha256":  "2485a38cf1bdbc2d32f9dbe8bca11618a80c6527cf3871b8e1843460b733348f",
-                      "size":  29894
+                      "sha256":  "65ee2886cc9f49a1db374b712f97b6845d610409cf1d0566c548e9cc1b6f2832",
+                      "size":  29787
                   },
                   {
                       "path":  "procctl.exe",
@@ -175,11 +170,6 @@
                       "path":  "watchdog.ps1",
                       "sha256":  "b59f11ef6f011373a161679f7431ed56f015385041cc3ce5e15fa2737671af80",
                       "size":  9415
-                  },
-                  {
-                      "path":  "webui/panel.html",
-                      "sha256":  "d8f92f3e00d1972ad8f58b1d632bba4168ac0ca215f3874ad4aadfac13a0c735",
-                      "size":  37646
                   }
               ]
 }

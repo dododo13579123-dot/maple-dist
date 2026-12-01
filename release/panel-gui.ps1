@@ -244,7 +244,7 @@ function New-Btn([string]$text, [int]$x, [int]$y, [int]$w, [int]$h) {
 
 # ---- 창 ---------------------------------------------------------------------
 $form = New-Object System.Windows.Forms.Form
-$form.Text = 'MapleBot 관제 패널'
+$form.Text = '메이플매크로 패널'
 $form.Size = New-Object System.Drawing.Size(940, 820)
 $form.StartPosition = 'CenterScreen'
 $form.BackColor = $C.bg
@@ -268,7 +268,7 @@ $head.BackColor = $C.panel
 $layout.Controls.Add($head, 0, 0)
 
 $title = New-Object System.Windows.Forms.Label
-$title.Text = 'MapleBot 관제 패널'
+$title.Text = '메이플매크로 패널'
 $title.Font = New-Object System.Drawing.Font('Malgun Gothic', 14, [System.Drawing.FontStyle]::Bold)
 $title.ForeColor = $C.text
 $title.Location = New-Object System.Drawing.Point(18, 10)
@@ -679,11 +679,10 @@ $bar.Height = 40
 $bar.BackColor = $C.panel
 $tabRun.Controls.Add($bar)
 
-$btnPanel = New-Btn '콘솔 패널' 12 7 96 26
-$btnLearn = New-Btn '노드 학습' 114 7 96 26
-$btnFolder = New-Btn '폴더 열기' 216 7 96 26
-$btnUninstall = New-Btn '제거' 318 7 96 26
-$bar.Controls.AddRange(@($btnPanel, $btnLearn, $btnFolder, $btnUninstall))
+$btnLearn = New-Btn '노드 학습' 12 7 96 26
+$btnFolder = New-Btn '폴더 열기' 114 7 96 26
+$btnUninstall = New-Btn '제거' 216 7 96 26
+$bar.Controls.AddRange(@($btnLearn, $btnFolder, $btnUninstall))
 
 function Open-Console([string]$leaf, [string[]]$argv) {
   $p = Join-Path $root $leaf
@@ -693,7 +692,6 @@ function Open-Console([string]$leaf, [string[]]$argv) {
   Start-Process -FilePath 'powershell' -ArgumentList $a -WorkingDirectory $root | Out-Null
 }
 
-$btnPanel.Add_Click({ Open-Console 'panel.ps1' @() })
 $btnLearn.Add_Click({ Open-Console 'learn.ps1' @() })
 $btnFolder.Add_Click({ Start-Process -FilePath 'explorer.exe' -ArgumentList ('"' + $root + '"') | Out-Null })
 $btnUninstall.Add_Click({
