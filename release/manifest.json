@@ -1,5 +1,5 @@
 {
-    "version":  "1.8.2",
+    "version":  "1.8.3",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -148,8 +148,8 @@
                   },
                   {
                       "path":  "supervisor.ps1",
-                      "sha256":  "22d4960e0d6fcffbdd25e5c7a6e8e3d13313c5de1c11a26ac6d10a137551457b",
-                      "size":  12565
+                      "sha256":  "613b0007a9d3a4a5ba0829c84fdf5034c7acb65eb0e03a2a9afcb012cae2bb0f",
+                      "size":  13429
                   },
                   {
                       "path":  "uninstall-buyer.ps1",
@@ -158,8 +158,8 @@
                   },
                   {
                       "path":  "watchdog.ps1",
-                      "sha256":  "a31d1767354d2a280cf9de698769d54a680610455a2deb828d98c38499de0020",
-                      "size":  6547
+                      "sha256":  "30740c75cc59178a9ead8aae59e96ddfdcaf3dba12e6f7c1fd8298fa2b67c686",
+                      "size":  9077
                   },
                   {
                       "path":  "webui/panel.html",

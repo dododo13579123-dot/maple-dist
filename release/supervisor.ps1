@@ -20,7 +20,9 @@ param(
   [int]$Jump = 18,
   [int]$Interact = 0,
   [int]$PollMs = 2000,
-  [int]$GatherEveryMs = 4000,
+  [int]$CaptchaEveryMs = 6000,
+  [int]$RuneEveryMs = 6000,
+  [int]$GatherEveryMs = 8000,
   [int]$GatherTimeoutMs = 15000,
   [switch]$AutoLearn,
   [int]$LearnEveryMin = 10,
@@ -36,6 +38,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $build = Join-Path $root 'build'
+try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
 
 $procctl = Join-Path $root 'procctl.exe'
 if (-not (Test-Path $procctl)) { $procctl = Join-Path $build 'procctl.exe' }
@@ -251,14 +254,20 @@ function Invoke-SelfUpdate {
   exit 0
 }
 $lastGather = [datetime]::MinValue
+$lastCaptcha = [datetime]::MinValue
+$lastRune = [datetime]::MinValue
 $lastLearn = Get-Date
 $lastUpdate = Get-Date
 
 try { [IO.File]::WriteAllText((Join-Path $root 'pid.txt'), "$PID") } catch { }
+$script:loopSw = [Diagnostics.Stopwatch]::StartNew()
 while ($true) {
   try {
     # heartbeat for the panel
     try { [IO.File]::WriteAllText((Join-Path $root 'status.txt'), (Get-Date -Format o)) } catch { }
+
+    $script:loopSw.Restart()
+    $gameUp = ($null -ne (Get-Process -Name msw -ErrorAction SilentlyContinue | Select-Object -First 1))
 
     if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
       Save-Stats
@@ -273,7 +282,9 @@ while ($true) {
       [void](Invoke-SelfUpdate)
     }
 
-    if ($Features.Contains('captcha') -and (Test-Captcha)) {
+    $dueCaptcha = $Features.Contains('captcha') -and $gameUp -and ((Get-Date) - $lastCaptcha).TotalMilliseconds -ge $CaptchaEveryMs
+    if ($dueCaptcha) { $lastCaptcha = Get-Date }
+    if ($dueCaptcha -and (Test-Captcha)) {
       Write-Log 'captcha -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -287,7 +298,9 @@ while ($true) {
       continue
     }
 
-    if ($Features.Contains('rune') -and (Test-RunePanel)) {
+    $dueRune = $Features.Contains('rune') -and $gameUp -and ((Get-Date) - $lastRune).TotalMilliseconds -ge $RuneEveryMs
+    if ($dueRune) { $lastRune = Get-Date }
+    if ($dueRune -and (Test-RunePanel)) {
       Write-Log 'rune panel -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -303,7 +316,7 @@ while ($true) {
       continue
     }
 
-    if ($Features.Contains('gather') -and -not $Dry -and $GatherEveryMs -gt 0 -and
+    if ($Features.Contains('gather') -and $gameUp -and -not $Dry -and $GatherEveryMs -gt 0 -and
         ((Get-Date) - $lastGather).TotalMilliseconds -ge $GatherEveryMs -and
         (Test-GatherNode)) {
       $lastGather = Get-Date
@@ -322,7 +335,7 @@ while ($true) {
       continue
     }
 
-    if ($Features.Contains('learn') -and -not $Dry -and $AutoLearn -and
+    if ($Features.Contains('learn') -and $gameUp -and -not $Dry -and $AutoLearn -and
         ((Get-Date) - $lastLearn).TotalMinutes -ge $LearnEveryMin) {
       $lastLearn = Get-Date
 $lastUpdate = Get-Date
@@ -340,5 +353,7 @@ $lastUpdate = Get-Date
   } catch {
     Write-Log ("error: " + $_.Exception.Message)
   }
-  Start-Sleep -Milliseconds $PollMs
+  $script:loopSw.Stop()
+  if ($script:loopSw.ElapsedMilliseconds -gt 1200) { Start-Sleep -Milliseconds ([Math]::Max($PollMs, 1500)) }
+  else { Start-Sleep -Milliseconds $PollMs }
 }

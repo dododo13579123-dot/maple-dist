@@ -11,6 +11,7 @@
 
 param(
   [int]$CheckSeconds = 20,
+  [int]$DeathLumaMax = 70,
   [switch]$NoPanel,
   [switch]$NoGame
 )
@@ -18,6 +19,7 @@ param(
 $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $build = Join-Path $root 'build'
+try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
 $defaultFeed = 'https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/release/'
 
 Add-Type @"
@@ -28,6 +30,50 @@ public static class WD {
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int c);
   [DllImport("user32.dll")] public static extern bool IsIconic(IntPtr h);
   [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, UIntPtr extra);
+  [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+  [DllImport("user32.dll")] public static extern IntPtr GetDC(IntPtr h);
+  [DllImport("user32.dll")] public static extern int ReleaseDC(IntPtr h, IntPtr dc);
+  [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleDC(IntPtr dc);
+  [DllImport("gdi32.dll")] public static extern IntPtr CreateCompatibleBitmap(IntPtr dc, int w, int h);
+  [DllImport("gdi32.dll")] public static extern IntPtr SelectObject(IntPtr dc, IntPtr o);
+  [DllImport("gdi32.dll")] public static extern bool BitBlt(IntPtr d, int x, int y, int w, int h, IntPtr s, int sx, int sy, uint rop);
+  [DllImport("gdi32.dll")] public static extern int GetPixel(IntPtr dc, int x, int y);
+  [DllImport("gdi32.dll")] public static extern bool DeleteObject(IntPtr o);
+  [DllImport("gdi32.dll")] public static extern bool DeleteDC(IntPtr dc);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
+  [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
+  public static double CenterLuma(IntPtr win) {
+    RECT r;
+    if (!GetClientRect(win, out r)) { return 255.0; }
+    POINT o; o.X = 0; o.Y = 0;
+    if (!ClientToScreen(win, ref o)) { return 255.0; }
+    int cx = o.X + (r.R - r.L) / 2;
+    int cy = o.Y + (r.B - r.T) / 2;
+    IntPtr scr = GetDC(IntPtr.Zero);
+    if (scr == IntPtr.Zero) { return 255.0; }
+    IntPtr mem = CreateCompatibleDC(scr);
+    IntPtr bmp = CreateCompatibleBitmap(scr, 32, 32);
+    IntPtr old = SelectObject(mem, bmp);
+    bool ok = BitBlt(mem, 0, 0, 32, 32, scr, cx - 16, cy - 16, 0x00CC0020);
+    double sum = 0.0; int n = 0;
+    if (ok) {
+      for (int y = 0; y < 32; y += 4) {
+        for (int x = 0; x < 32; x += 4) {
+          int c = GetPixel(mem, x, y);
+          if (c == -1) { continue; }
+          int rr = c & 0xFF; int gg = (c >> 8) & 0xFF; int bb = (c >> 16) & 0xFF;
+          sum += 0.299 * rr + 0.587 * gg + 0.114 * bb; n++;
+        }
+      }
+    }
+    SelectObject(mem, old);
+    DeleteObject(bmp);
+    DeleteDC(mem);
+    ReleaseDC(IntPtr.Zero, scr);
+    if (n == 0) { return 255.0; }
+    return sum / n;
+  }
 }
 "@
 
@@ -97,6 +143,8 @@ function Test-DeathScreen {
   $p = GameProc
   if ($null -eq $p -or $p.MainWindowHandle -eq 0) { return $false }
   if ([WD]::IsIconic($p.MainWindowHandle)) { [void][WD]::ShowWindow($p.MainWindowHandle, 9); Start-Sleep -Milliseconds 400 }
+  # cheap gate: the death overlay is dark; skip the grab + OCR when the center is bright
+  if ([WD]::CenterLuma($p.MainWindowHandle) -gt $DeathLumaMax) { return $false }
 
   $bmp = Join-Path $env:TEMP 'wd_frame.bmp'
   Remove-Item $bmp -Force -ErrorAction SilentlyContinue
