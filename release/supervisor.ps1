@@ -96,6 +96,22 @@ if ($Interact -le 0) { $Interact = 90 }
 
 if ($Attack -eq 0) { $Attack = Read-Setting 'attack_vk' 0 }
 
+# 기능 토글/학습 주기는 settings.ini 가 이긴다. 패널의 기능 탭이 여기에 쓴다.
+if (Test-Path $iniPath) {
+  $featLine = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'features=*' } | Select-Object -First 1
+  if ($featLine) {
+    $fv = ($featLine -replace 'features=', '').Trim()
+    if ($fv -ne '') { $Features = $fv }
+  }
+  $al = Read-Setting 'autolearn' -1
+  if ($al -eq 1) { $AutoLearn = $true }
+  if ($al -eq 0) { $AutoLearn = $false }
+  $lm = Read-Setting 'learn_every_min' 0
+  if ($lm -gt 0) { $LearnEveryMin = $lm }
+  $lsec = Read-Setting 'learn_seconds' 0
+  if ($lsec -gt 0) { $LearnSeconds = $lsec }
+}
+
 if ($Coord -eq '') {
   if (Test-Path $iniPath) {
     $cl = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'coord_addr=*' } | Select-Object -First 1

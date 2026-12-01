@@ -1,5 +1,5 @@
 {
-    "version":  "1.8.6",
+    "version":  "1.8.7",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -128,8 +128,8 @@
                   },
                   {
                       "path":  "panel-gui.ps1",
-                      "sha256":  "a9f984435343c63480c6c7808e9f4e88f2825f79fff0281d348beae54fadaf69",
-                      "size":  17560
+                      "sha256":  "185f74e420af1e27509f23e55c5f13a64e3507184d61a83acecee94f39c82fd0",
+                      "size":  25541
                   },
                   {
                       "path":  "procctl.exe",
@@ -148,8 +148,8 @@
                   },
                   {
                       "path":  "settings.ps1",
-                      "sha256":  "f427f659dc2fe4a6baa96607245e0c3ebe638883eea59132c2b51c7a169a904e",
-                      "size":  4099
+                      "sha256":  "eb126fe05054adb4757a1ee433b7b72937f62de1e078d3d6f506c0fd3723d956",
+                      "size":  4354
                   },
                   {
                       "path":  "Setup.cmd",
@@ -163,8 +163,8 @@
                   },
                   {
                       "path":  "supervisor.ps1",
-                      "sha256":  "6950a9b8a59702b597164fc3a772b36ec48e81f5526347b0cd5dbb79cf1eb7be",
-                      "size":  13772
+                      "sha256":  "b1c35b363788d93d409846db1cd9ef7f573ae48906d07a2ea5225f95d910206a",
+                      "size":  14423
                   },
                   {
                       "path":  "uninstall-buyer.ps1",
