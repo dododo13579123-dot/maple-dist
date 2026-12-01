@@ -1,5 +1,5 @@
 {
-    "version":  "1.8.7",
+    "version":  "1.8.8",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -128,8 +128,8 @@
                   },
                   {
                       "path":  "panel-gui.ps1",
-                      "sha256":  "185f74e420af1e27509f23e55c5f13a64e3507184d61a83acecee94f39c82fd0",
-                      "size":  25541
+                      "sha256":  "2485a38cf1bdbc2d32f9dbe8bca11618a80c6527cf3871b8e1843460b733348f",
+                      "size":  29894
                   },
                   {
                       "path":  "procctl.exe",

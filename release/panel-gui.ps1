@@ -313,6 +313,11 @@ $tabFeat.Text = '  기능  '
 $tabFeat.BackColor = $C.bg
 $tabs.TabPages.Add($tabFeat)
 
+$tabRaw = New-Object System.Windows.Forms.TabPage
+$tabRaw.Text = '  도구  '
+$tabRaw.BackColor = $C.bg
+$tabs.TabPages.Add($tabRaw)
+
 $tabLog = New-Object System.Windows.Forms.TabPage
 $tabLog.Text = '  로그  '
 $tabLog.BackColor = $C.bg
@@ -551,7 +556,111 @@ $btnSave.Add_Click({
 })
 $btnReload.Add_Click({ Load-Features; Set-Status '설정 다시 읽음' })
 
-# ---- 탭3: 로그 --------------------------------------------------------------
+# ---- 탭3: 도구 (모든 exe 직접 실행) ----------------------------------------
+function Start-Raw([string]$rel, [string]$argv) {
+  $exe = Join-Path $root $rel
+  if (-not (Test-Path $exe)) { Set-Status ('없음: ' + $rel); return }
+  if ($argv -and $argv.Trim() -ne '') {
+    Start-Process -FilePath $exe -ArgumentList $argv -WorkingDirectory $root -WindowStyle Minimized | Out-Null
+  } else {
+    Start-Process -FilePath $exe -WorkingDirectory $root -WindowStyle Minimized | Out-Null
+  }
+  Set-Status ('실행: ' + $rel)
+  Start-Sleep -Milliseconds 300
+  Refresh-All
+}
+
+function Stop-ProcName([string]$n) {
+  Get-Process -Name $n -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+  Set-Status ('중지: ' + $n)
+  Start-Sleep -Milliseconds 250
+  Refresh-All
+}
+
+$rawList = New-Object System.Windows.Forms.FlowLayoutPanel
+$rawList.Dock = 'Fill'
+$rawList.FlowDirection = 'TopDown'
+$rawList.WrapContents = $false
+$rawList.AutoScroll = $true
+$rawList.BackColor = $C.bg
+$rawList.Padding = New-Object System.Windows.Forms.Padding(12, 8, 12, 8)
+$tabRaw.Controls.Add($rawList)
+
+$hint = New-Object System.Windows.Forms.Label
+$hint.Text = '내부 헬퍼(grab / kstr / memfind / utype / keycapture / watch / procctl)는 단독 실행용 인자가 없습니다. 필요한 인자를 직접 넣고 실행하세요.'
+$hint.ForeColor = $C.muted
+$hint.AutoSize = $true
+$hint.Margin = New-Object System.Windows.Forms.Padding(2, 0, 0, 8)
+$rawList.Controls.Add($hint)
+
+$rawTools = @(
+  @{ n = 'autopatch.exe';  p = 'autopatch.exe';        a = ('--base ' + (Get-Feed)) },
+  @{ n = 'maplebot.exe';   p = 'maplebot.exe';         a = '' },
+  @{ n = 'macro.exe';      p = 'macro.exe';            a = '' },
+  @{ n = 'procctl.exe';    p = 'procctl.exe';          a = '' },
+  @{ n = 'geotam.exe';     p = 'build\geotam.exe';     a = '' },
+  @{ n = 'grab.exe';       p = 'build\grab.exe';       a = '' },
+  @{ n = 'keycapture.exe'; p = 'build\keycapture.exe'; a = '--timeout 12' },
+  @{ n = 'kstr.exe';       p = 'build\kstr.exe';       a = '' },
+  @{ n = 'memfind.exe';    p = 'build\memfind.exe';    a = '--pid 0 --type float' },
+  @{ n = 'rune_tool.exe';  p = 'build\rune_tool.exe';  a = '--pid 0 --auto' },
+  @{ n = 'utype.exe';      p = 'build\utype.exe';      a = '' },
+  @{ n = 'watch.exe';      p = 'build\watch.exe';      a = '' }
+)
+
+$script:RawRows = @{}
+foreach ($t in $rawTools) {
+  $row = New-Object System.Windows.Forms.Panel
+  $row.Width = 880
+  $row.Height = 36
+  $row.Margin = New-Object System.Windows.Forms.Padding(0, 0, 0, 4)
+  $row.BackColor = $C.panel
+
+  $dot = New-Object System.Windows.Forms.Label
+  $dot.Text = '●'
+  $dot.ForeColor = $C.bad
+  $dot.Location = New-Object System.Drawing.Point(10, 9)
+  $dot.AutoSize = $true
+  $dot.Font = New-Object System.Drawing.Font('Malgun Gothic', 10)
+  $row.Controls.Add($dot)
+
+  $nm = New-Object System.Windows.Forms.Label
+  $nm.Text = $t.n
+  $nm.ForeColor = $C.text
+  $nm.Location = New-Object System.Drawing.Point(30, 8)
+  $nm.Size = New-Object System.Drawing.Size(150, 20)
+  $nm.AutoSize = $false
+  $row.Controls.Add($nm)
+
+  $box = New-Object System.Windows.Forms.TextBox
+  $box.Text = $t.a
+  $box.Location = New-Object System.Drawing.Point(186, 5)
+  $box.Size = New-Object System.Drawing.Size(470, 24)
+  $box.BackColor = $C.panel2
+  $box.ForeColor = $C.text
+  $box.BorderStyle = 'FixedSingle'
+  $row.Controls.Add($box)
+
+  $bs = New-Btn '실행' 666 4 70 26
+  $bs.Tag = @{ rel = $t.p; box = $box }
+  $bs.Add_Click({ $tg = $this.Tag; Start-Raw $tg.rel $tg.box.Text })
+  $row.Controls.Add($bs)
+
+  $bt = New-Btn '중지' 742 4 70 26
+  $bt.Tag = $t.n
+  $bt.Add_Click({ Stop-ProcName ([IO.Path]::GetFileNameWithoutExtension($this.Tag)) })
+  $row.Controls.Add($bt)
+
+  $rawList.Controls.Add($row)
+  $script:RawRows[$t.n] = $dot
+}
+$rawList.Add_Resize({
+  foreach ($c in $rawList.Controls) {
+    if ($c -is [System.Windows.Forms.Panel]) { $c.Width = [Math]::Max(680, ($rawList.ClientSize.Width - 44)) }
+  }
+})
+
+# ---- 탭4: 로그 --------------------------------------------------------------
 $log = New-Object System.Windows.Forms.TextBox
 $log.Multiline = $true
 $log.ReadOnly = $true
@@ -612,6 +721,10 @@ function Refresh-All {
     if ($st -eq 'running') { $script:Rows[$k].dot.ForeColor = $C.ok }
     else { $script:Rows[$k].dot.ForeColor = $C.bad }
   }
+  foreach ($k in @($script:RawRows.Keys)) {
+    if (Test-Proc ([IO.Path]::GetFileNameWithoutExtension($k))) { $script:RawRows[$k].ForeColor = $C.ok }
+    else { $script:RawRows[$k].ForeColor = $C.bad }
+  }
 }
 
 function Refresh-Log {
@@ -651,7 +764,7 @@ Set-Status 'ready'
 if ($SelfTest) {
   $okCount = $script:Rows.Count
   $form.Dispose()
-  Write-Host ("selftest ok: rows=" + $okCount + " root=" + $root)
+  Write-Host ("selftest ok: rows=" + $okCount + " raw=" + $script:RawRows.Count + " root=" + $root)
   exit 0
 }
 
