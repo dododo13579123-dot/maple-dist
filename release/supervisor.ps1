@@ -165,11 +165,29 @@ function Resume-Macro([int]$id) {
   if (Test-Path $procctl) { & $procctl resume ("pid:" + $id) | Out-Null }
 }
 
+function Start-Hidden([string]$file, [string[]]$argv) {
+  # CreateNoWindow: no console window is created, so the desktop heap is not
+  # charged for a hidden console every time a child runs.
+  $psi = New-Object System.Diagnostics.ProcessStartInfo
+  $psi.FileName = $file
+  $psi.UseShellExecute = $false
+  $psi.CreateNoWindow = $true
+  if ($argv -and $argv.Count -gt 0) {
+    $parts = @()
+    foreach ($a in $argv) {
+      if ($a -match '\s') { $parts += ('"' + $a + '"') } else { $parts += $a }
+    }
+    $psi.Arguments = ($parts -join ' ')
+  }
+  $psi.WorkingDirectory = $root
+  return [System.Diagnostics.Process]::Start($psi)
+}
+
 function Test-Captcha {
   if (-not (Test-Path $cap)) { return $false }
   $report = Join-Path $root 'captcha_once.txt'
   Remove-Item $report -Force -ErrorAction SilentlyContinue
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $cap -Once 2>$null | Out-Null
+  try { $cp = Start-Hidden 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $cap, '-Once'); [void]$cp.WaitForExit(30000) } catch { }
   if (-not (Test-Path $report)) { return $false }
   $line = Get-Content $report -Encoding utf8 | Where-Object { $_ -like 'prompt=*' }
   return ($line -eq 'prompt=True')
@@ -188,7 +206,7 @@ function Test-GatherNode {
 }
 
 function Invoke-Child([string]$exe, [string[]]$childArgs, [int]$timeoutMs) {
-  $p = Start-Process -FilePath $exe -ArgumentList $childArgs -PassThru -WindowStyle Hidden
+  $p = Start-Hidden $exe $childArgs
   if ($timeoutMs -le 0) { $p.WaitForExit(); return }
   $deadline = (Get-Date).AddMilliseconds($timeoutMs)
   while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }

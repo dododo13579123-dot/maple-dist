@@ -132,7 +132,20 @@ function Start-Supervisor {
                '-Interact', (Get-Setting 'interact_vk' '90'),
                '-Features', 'captcha,rune,gather,learn', '-AutoLearn',
                '-Feed', (Get-Feed))
-  Start-Process -FilePath 'powershell' -ArgumentList $supArgs -WorkingDirectory $root -WindowStyle Hidden
+  # CreateNoWindow: supervisor restarts must not burn a console window each time
+  try {
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = 'powershell'
+    $psi.UseShellExecute = $false
+    $psi.CreateNoWindow = $true
+    $parts = @()
+    foreach ($a in $supArgs) {
+      if ($a -match '\s') { $parts += ('"' + $a + '"') } else { $parts += $a }
+    }
+    $psi.Arguments = ($parts -join ' ')
+    $psi.WorkingDirectory = $root
+    [void][System.Diagnostics.Process]::Start($psi)
+  } catch { }
   Log 'supervisor 재시작'
 }
 

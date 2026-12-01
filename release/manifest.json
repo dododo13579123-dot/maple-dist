@@ -1,5 +1,5 @@
 {
-    "version":  "1.9.0",
+    "version":  "1.9.1",
     "files":  [
                   {
                       "path":  "autopatch.exe",
@@ -158,8 +158,8 @@
                   },
                   {
                       "path":  "supervisor.ps1",
-                      "sha256":  "b1c35b363788d93d409846db1cd9ef7f573ae48906d07a2ea5225f95d910206a",
-                      "size":  14423
+                      "sha256":  "65a5675803984df7da28c0c85d0848aefa1d9716f6f4f07bab0ac1c6440e45f3",
+                      "size":  15065
                   },
                   {
                       "path":  "uninstall-buyer.ps1",
@@ -168,8 +168,8 @@
                   },
                   {
                       "path":  "watchdog.ps1",
-                      "sha256":  "b59f11ef6f011373a161679f7431ed56f015385041cc3ce5e15fa2737671af80",
-                      "size":  9415
+                      "sha256":  "e33d06453ad6efda847f7781092b40d3eccc6335d6c8bbe5acbd7a39777ef688",
+                      "size":  9828
                   }
               ]
 }
