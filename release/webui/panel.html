@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -98,7 +98,7 @@
   .actions{display:flex;flex-direction:column;gap:12px}
   .actions .two{display:flex;gap:12px}
   .btn{position:relative;overflow:hidden;border:none;border-radius:12px;padding:22px 0;
-    font-size:16px;font-weight:700;cursor:pointer;color:#fff;flex:1;user-select:none;
+    font-size:16px;font-weight:700;cursor:pointer;color:#fff;flex:1;user-select:none;background:linear-gradient(135deg,#3a3156,#2a2440);
     display:flex;align-items:center;justify-content:center;gap:10px;
     transition:transform .06s ease, filter .12s ease, box-shadow .12s ease}
   .btn:active{transform:translateY(2px) scale(.985);filter:brightness(.92);
@@ -138,6 +138,7 @@
     <nav id="nav">
       <div class="nav-item active" data-page="macro"><span class="ico">●</span> Macro</div>
       <div class="nav-item" data-page="dash"><span class="ico">⚙</span> 봇 제어</div>
+      <div class="nav-item" data-page="keys"><span class="ico">⌨</span> 키 설정</div>
       <div class="nav-item" data-page="log"><span class="ico">📋</span> 사용 기록</div>
     </nav>
     <div class="side-art">
@@ -413,7 +414,7 @@ const $ = id => document.getElementById(id);
 // design work, it falls back to the local HTTP API.
 const bridge = (window.chrome && window.chrome.webview) ? window.chrome.webview : null;
 
-const PAGES = {macro:"Macro", dash:"봇 제어", log:"사용 기록"};
+const PAGES = {keys:"키 설정", macro:"Macro", dash:"봇 제어", log:"사용 기록"};
 document.getElementById('pageTitle').textContent = PAGES.macro;
 
 // Nothing in the panel is meant to be dragged: no text selection, no image
@@ -491,11 +492,27 @@ function collect() {
 async function post(cmd, payload) {
   if (bridge) {
     bridge.postMessage(JSON.stringify(Object.assign({cmd}, payload || {})));
-    return;
+    return null;
   }
-  await fetch('/api/' + cmd, payload ? {
-    method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
-  } : {});
+  let res = null;
+  try {
+    const r = await fetch('/api/' + cmd, payload ? {
+      method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)
+    } : {});
+    if (!r.ok) return null;
+    const ct = r.headers.get('content-type') || '';
+    if (ct.indexOf('json') >= 0) res = await r.json();
+  } catch (e) { return null; }
+  if (res) {
+    if (cmd === 'botstatus') { applyBot(res); const se = $('schedState'); if (se && res.sched !== undefined) se.textContent = res.sched ? 'auto rotation: on' : 'auto rotation: off'; }
+    else if (cmd === 'macroList') {
+      if (res.files) macroFilesUI(res.files);
+      if (res.state) macroStateUI(res.state);
+      const se = $('schedState');
+      if (se && res.sched !== undefined) se.textContent = res.sched ? 'auto rotation: on' : 'auto rotation: off';
+    }
+  }
+  return res;
 }
 
 function applyStatus(s) {
@@ -568,6 +585,8 @@ if (bridge) {
       if (s.newLogs) s.newLogs.forEach(log);
     } catch (e) {}
   }, 1000);
+  setInterval(() => post('botstatus'), 4000);
+  setTimeout(() => post('botstatus'), 400);
 }
 
 $('btnStart').onclick = async () => {
@@ -734,39 +753,7 @@ function botFeatures() {
   return f.join(',');
 }
 
-let lastBot = null;
-function applyBot(b) {
-  lastBot = b;
-  const el = $('statBot');
-  if (!el) return;
-  const sup = b.supervisor ? '감시중' : '대기';
-  const mac = b.macro ? '매크로ON' : '매크로OFF';
-  const dot = v => v ? '●' : '○';
-  el.innerHTML =
-    '감시자 ' + dot(b.supervisor) + ' &nbsp; 매크로 ' + dot(b.macro) + ' &nbsp; 게임 ' + dot(b.msw) + ' &nbsp; 워치독 ' + dot(b.wd) +
-    '<br>좌표 ' + dot(b.coord) + ' &nbsp; 게임경로 ' + dot(b.gp) + ' &nbsp; 부활키 ' + (b.rvk || '-') + ' &nbsp; 알림 ' + dot(b.web) +
-    '<br>캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + ((b.learnC||0)+(b.learnG||0)) +
-    '<br>버전 ' + (b.version || '-');
-  const st = $('statStats');
-  if (st) st.textContent = '캡차 ' + (b.cap||0) + ' · 룬 ' + (b.rune||0) + ' · 채집 ' + (b.gather||0) + ' · 학습 ' + (b.learn||0);
-  const img = $('preview');
-  if (img) img.src = 'preview.bmp?t=' + Date.now();
-}
-
 if (bridge) {
-  if ($('botStart')) $('botStart').addEventListener('click', () => {
-    post('botstart', { feat: botFeatures() });
-    // 기존 녹화 매크로 재생 기능을 그대로 사용한다.
-    if ($('btnMacroPlay')) setTimeout(() => {
-      if (lastBot && lastBot.macro) { log('매크로 이미 실행 중 - 자동 재생 생략'); return; }
-      $('btnMacroPlay').click();
-    }, 1500);
-  });
-  if ($('botStop')) $('botStop').addEventListener('click', () => post('botstop', {}));
-  if ($('botCalib')) $('botCalib').addEventListener('click', () => post('botcalib', {}));
-  if ($('botRollback')) $('botRollback').addEventListener('click', () => post('botrollback', {}));
-  setInterval(() => post('botstatus'), 4000);
-  post('botstatus');
   bridge.addEventListener('message', ev => {
     const m = ev.data;
     if (!m || m.type !== 'macro') return;
@@ -783,6 +770,36 @@ if (bridge) {
     }
   });
 }
+
+// ---- key capture: click a field, press a key, it registers itself ----
+const KEYMAP = {k1:'attack_vk', k2:'move_vk', k3:'jump_vk', k4:'return_vk', k5:'hp_vk', k6:'mp_vk', k7:'enter_vk'};
+async function captureInto(inp) {
+  if (inp.dataset.busy) return;
+  inp.dataset.busy = '1';
+  const prev = inp.value;
+  inp.value = '키를 누르세요...';
+  const r = await post('keycapture');
+  inp.dataset.busy = '';
+  if (r && r.ok) {
+    inp.value = r.name + ' (' + r.vk + ')';
+    inp.dataset.vk = String(r.vk);
+    const target = KEYMAP[inp.id];
+    if (target) post('setkeys', { [target]: String(r.vk), ['name_' + target]: r.name });
+    log('키 등록: ' + inp.id + ' -> ' + r.name + ' (VK ' + r.vk + ')');
+  } else {
+    inp.value = prev;
+    log('키 인식 실패 - 다시 눌러주세요');
+  }
+}
+function wireKeyCapture() {
+  document.querySelectorAll('#page-keys input[type=text], input[id^=hk]').forEach(inp => {
+    inp.readOnly = true;
+    inp.style.cursor = 'pointer';
+    inp.title = '클릭한 뒤 키를 누르세요';
+    inp.addEventListener('click', () => captureInto(inp));
+  });
+}
+wireKeyCapture();
 
 fillMacroPage();
 </script>
