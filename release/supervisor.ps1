@@ -20,9 +20,7 @@ param(
   [int]$Jump = 18,
   [int]$Interact = 0,
   [int]$PollMs = 2000,
-  [int]$CaptchaEveryMs = 6000,
-  [int]$RuneEveryMs = 6000,
-  [int]$GatherEveryMs = 8000,
+  [int]$GatherEveryMs = 4000,
   [int]$GatherTimeoutMs = 15000,
   [switch]$AutoLearn,
   [int]$LearnEveryMin = 10,
@@ -38,7 +36,6 @@ param(
 $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
 $build = Join-Path $root 'build'
-try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
 
 $procctl = Join-Path $root 'procctl.exe'
 if (-not (Test-Path $procctl)) { $procctl = Join-Path $build 'procctl.exe' }
@@ -56,15 +53,6 @@ public static class HotKey {
 "@
 
 # ---- 단일 인스턴스 보장 ---------------------------------------------------
-$__mtx = $null
-try {
-  $__c = $false
-  $__mtx = [System.Threading.Mutex]::new($false, 'Global\MapleBot.Supervisor', [ref]$__c)
-  $__ok = $false
-  try { $__ok = $__mtx.WaitOne(1000) } catch [System.Threading.AbandonedMutexException] { $__ok = $true }
-  if (-not $__ok) { Write-Host 'supervisor already running - exiting'; exit 0 }
-} catch { }
-
 $pidFile = Join-Path $root 'pid.txt'
 if (Test-Path $pidFile) {
   $old = 0
@@ -95,22 +83,6 @@ if ($Interact -le 0) { $Interact = Read-Setting 'interact_vk' 90 }
 if ($Interact -le 0) { $Interact = 90 }
 
 if ($Attack -eq 0) { $Attack = Read-Setting 'attack_vk' 0 }
-
-# 기능 토글/학습 주기는 settings.ini 가 이긴다. 패널의 기능 탭이 여기에 쓴다.
-if (Test-Path $iniPath) {
-  $featLine = Get-Content $iniPath -Encoding utf8 | Where-Object { $_ -like 'features=*' } | Select-Object -First 1
-  if ($featLine) {
-    $fv = ($featLine -replace 'features=', '').Trim()
-    if ($fv -ne '') { $Features = $fv }
-  }
-  $al = Read-Setting 'autolearn' -1
-  if ($al -eq 1) { $AutoLearn = $true }
-  if ($al -eq 0) { $AutoLearn = $false }
-  $lm = Read-Setting 'learn_every_min' 0
-  if ($lm -gt 0) { $LearnEveryMin = $lm }
-  $lsec = Read-Setting 'learn_seconds' 0
-  if ($lsec -gt 0) { $LearnSeconds = $lsec }
-}
 
 if ($Coord -eq '') {
   if (Test-Path $iniPath) {
@@ -165,29 +137,11 @@ function Resume-Macro([int]$id) {
   if (Test-Path $procctl) { & $procctl resume ("pid:" + $id) | Out-Null }
 }
 
-function Start-Hidden([string]$file, [string[]]$argv) {
-  # CreateNoWindow: no console window is created, so the desktop heap is not
-  # charged for a hidden console every time a child runs.
-  $psi = New-Object System.Diagnostics.ProcessStartInfo
-  $psi.FileName = $file
-  $psi.UseShellExecute = $false
-  $psi.CreateNoWindow = $true
-  if ($argv -and $argv.Count -gt 0) {
-    $parts = @()
-    foreach ($a in $argv) {
-      if ($a -match '\s') { $parts += ('"' + $a + '"') } else { $parts += $a }
-    }
-    $psi.Arguments = ($parts -join ' ')
-  }
-  $psi.WorkingDirectory = $root
-  return [System.Diagnostics.Process]::Start($psi)
-}
-
 function Test-Captcha {
   if (-not (Test-Path $cap)) { return $false }
   $report = Join-Path $root 'captcha_once.txt'
   Remove-Item $report -Force -ErrorAction SilentlyContinue
-  try { $cp = Start-Hidden 'powershell' @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $cap, '-Once'); [void]$cp.WaitForExit(30000) } catch { }
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $cap -Once 2>$null | Out-Null
   if (-not (Test-Path $report)) { return $false }
   $line = Get-Content $report -Encoding utf8 | Where-Object { $_ -like 'prompt=*' }
   return ($line -eq 'prompt=True')
@@ -206,7 +160,7 @@ function Test-GatherNode {
 }
 
 function Invoke-Child([string]$exe, [string[]]$childArgs, [int]$timeoutMs) {
-  $p = Start-Hidden $exe $childArgs
+  $p = Start-Process -FilePath $exe -ArgumentList $childArgs -PassThru -WindowStyle Hidden
   if ($timeoutMs -le 0) { $p.WaitForExit(); return }
   $deadline = (Get-Date).AddMilliseconds($timeoutMs)
   while (-not $p.HasExited -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 300 }
@@ -297,20 +251,14 @@ function Invoke-SelfUpdate {
   exit 0
 }
 $lastGather = [datetime]::MinValue
-$lastCaptcha = [datetime]::MinValue
-$lastRune = [datetime]::MinValue
 $lastLearn = Get-Date
 $lastUpdate = Get-Date
 
 try { [IO.File]::WriteAllText((Join-Path $root 'pid.txt'), "$PID") } catch { }
-$script:loopSw = [Diagnostics.Stopwatch]::StartNew()
 while ($true) {
   try {
     # heartbeat for the panel
     try { [IO.File]::WriteAllText((Join-Path $root 'status.txt'), (Get-Date -Format o)) } catch { }
-
-    $script:loopSw.Restart()
-    $gameUp = ($null -ne (Get-Process -Name msw -ErrorAction SilentlyContinue | Select-Object -First 1))
 
     if ($stopVk -gt 0 -and ([HotKey]::GetAsyncKeyState($stopVk) -band 0x8000)) {
       Save-Stats
@@ -325,9 +273,7 @@ while ($true) {
       [void](Invoke-SelfUpdate)
     }
 
-    $dueCaptcha = $Features.Contains('captcha') -and $gameUp -and ((Get-Date) - $lastCaptcha).TotalMilliseconds -ge $CaptchaEveryMs
-    if ($dueCaptcha) { $lastCaptcha = Get-Date }
-    if ($dueCaptcha -and (Test-Captcha)) {
+    if ($Features.Contains('captcha') -and (Test-Captcha)) {
       Write-Log 'captcha -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -341,9 +287,7 @@ while ($true) {
       continue
     }
 
-    $dueRune = $Features.Contains('rune') -and $gameUp -and ((Get-Date) - $lastRune).TotalMilliseconds -ge $RuneEveryMs
-    if ($dueRune) { $lastRune = Get-Date }
-    if ($dueRune -and (Test-RunePanel)) {
+    if ($Features.Contains('rune') -and (Test-RunePanel)) {
       Write-Log 'rune panel -> pause'
       $id = Pause-Macro
       if (-not $Dry) {
@@ -359,7 +303,7 @@ while ($true) {
       continue
     }
 
-    if ($Features.Contains('gather') -and $gameUp -and -not $Dry -and $GatherEveryMs -gt 0 -and
+    if ($Features.Contains('gather') -and -not $Dry -and $GatherEveryMs -gt 0 -and
         ((Get-Date) - $lastGather).TotalMilliseconds -ge $GatherEveryMs -and
         (Test-GatherNode)) {
       $lastGather = Get-Date
@@ -378,15 +322,14 @@ while ($true) {
       continue
     }
 
-    if ($Features.Contains('learn') -and $gameUp -and -not $Dry -and $AutoLearn -and
+    if ($Features.Contains('learn') -and -not $Dry -and $AutoLearn -and
         ((Get-Date) - $lastLearn).TotalMinutes -ge $LearnEveryMin) {
       $lastLearn = Get-Date
 $lastUpdate = Get-Date
       Write-Log ("auto-learn {0}s -> pause" -f $LearnSeconds)
       $id = Pause-Macro
       if ($Interact -ne 0) {
-        $learnMin = [Math]::Max(1, [int][Math]::Ceiling($LearnSeconds / 60.0))
-        Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', "$learnMin", '--interact', "$Interact") ($LearnSeconds * 1000)
+        Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', '30', '--interact', "$Interact") ($LearnSeconds * 1000)
       }
       Resume-Macro $id
       $script:Stats.learn++; Save-Stats
@@ -396,7 +339,5 @@ $lastUpdate = Get-Date
   } catch {
     Write-Log ("error: " + $_.Exception.Message)
   }
-  $script:loopSw.Stop()
-  if ($script:loopSw.ElapsedMilliseconds -gt 1200) { Start-Sleep -Milliseconds ([Math]::Max($PollMs, 1500)) }
-  else { Start-Sleep -Milliseconds $PollMs }
+  Start-Sleep -Milliseconds $PollMs
 }

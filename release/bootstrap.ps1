@@ -11,7 +11,7 @@
 
 param(
   [string]$Source = "",
-  [string]$Feed = "https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/release/",
+  [string]$Feed = "https://example.com/dist/",
   [switch]$StageOnly,
   [switch]$NoPatch,
   [string]$WorkDir = ""

@@ -1,4 +1,4 @@
-﻿# release.ps1 - one command to ship a new build to every buyer.
+# release.ps1 - one command to ship a new build to every buyer.
 #
 #   .\release.ps1 -Version 1.3.0
 #   .\release.ps1 -Version 1.3.0 -SkipBuild
@@ -25,15 +25,10 @@ if ([string]::IsNullOrWhiteSpace($tok)) {
   }
 }
 
-$buildScript = Join-Path $root 'build.ps1'
 if (-not $SkipBuild) {
-  if (Test-Path $buildScript) {
-    Write-Host "== build =="
-    & $buildScript
-    if ($LASTEXITCODE -ne 0) { throw "build failed" }
-  } else {
-    Write-Host "== build skipped (build.ps1 not present, reusing build\ binaries) =="
-  }
+  Write-Host "== build =="
+  & (Join-Path $root 'build.ps1')
+  if ($LASTEXITCODE -ne 0) { throw "build failed" }
 }
 
 Write-Host "== dist + manifest =="
