@@ -3,8 +3,8 @@
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "3c7d3b172ac95169ad40fb74ffee33547d6f4527d49e28255170f19750212cbe",
-                      "size":  65024
+                      "sha256":  "388cec444fbc28143cf84c2901145715efe4f05f0d76ddd6f974eed0deb69e16",
+                      "size":  65536
                   }
               ]
 }
