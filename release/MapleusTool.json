@@ -1,15 +1,15 @@
 {
-    "version":  "1.2.12",
+    "version":  "1.2.13",
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "a7bae34cecad7b83108cc35f44f0e21f4d1ef106e429e62a3a23b58a6b32f316",
-                      "size":  89088
+                      "sha256":  "e03deceacef6ef3943eebf31f6c23d4fbab105ca677852459a870babd1569b7b",
+                      "size":  89600
                   },
                   {
                       "path":  "ocr.ps1",
-                      "sha256":  "4a1c3deffba8bf6bf25665a7cfdaa469aa3e09cb23f2a7471a21a38d33c13cfe",
-                      "size":  8158
+                      "sha256":  "3c4fe79a2dcad6a02cfb38a48c226812520bf2bfa50fde70513264bd24c8c76d",
+                      "size":  10759
                   }
               ]
 }
