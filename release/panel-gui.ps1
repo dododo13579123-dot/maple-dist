@@ -352,10 +352,9 @@ $layout.Controls.Add($bottom, 0, 2)
 $btnSettings = New-Btn '키 설정' 14 10 96 26
 $btnLearn = New-Btn '노드 학습' 116 10 96 26
 $btnPanel = New-Btn '콘솔 패널' 218 10 96 26
-$btnWeb = New-Btn '웹 패널' 320 10 96 26
-$btnFolder = New-Btn '폴더 열기' 422 10 96 26
-$btnUninstall = New-Btn '제거' 524 10 96 26
-$bottom.Controls.AddRange(@($btnSettings, $btnLearn, $btnPanel, $btnWeb, $btnFolder, $btnUninstall))
+$btnFolder = New-Btn '폴더 열기' 320 10 96 26
+$btnUninstall = New-Btn '제거' 422 10 96 26
+$bottom.Controls.AddRange(@($btnSettings, $btnLearn, $btnPanel, $btnFolder, $btnUninstall))
 
 $log = New-Object System.Windows.Forms.TextBox
 $log.Multiline = $true
@@ -385,10 +384,6 @@ $btnFolder.Add_Click({ Start-Process -FilePath 'explorer.exe' -ArgumentList ('"'
 $btnUninstall.Add_Click({
   $r = [System.Windows.Forms.MessageBox]::Show('MapleBot을 제거할까요? (파일도 삭제)', '제거', 'YesNo', 'Warning')
   if ($r -eq 'Yes') { Open-Console 'uninstall-buyer.ps1' @('-RemoveFiles') }
-})
-$btnWeb.Add_Click({
-  $html = Join-Path $root 'webui\panel.html'
-  if (Test-Path $html) { Start-Process $html | Out-Null } else { Set-Status 'webui\panel.html 없음' }
 })
 $btnAllStart.Add_Click({ Invoke-ToolStart 'stack' })
 $btnAllStop.Add_Click({
