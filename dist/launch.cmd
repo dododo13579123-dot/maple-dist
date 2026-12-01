@@ -1,22 +1,17 @@
 @echo off
-rem Buyer entry point: one instance only, patch, start everything.
-setlocal
+rem Buyer entry point: stop the running tools, patch, start everything again.
 cd /d "%~dp0"
 
-set FEED=https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/release/
+set FEED=https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/dist/
 
-rem boot.ps1 owns a Global\MapleBot.Stack mutex and checks each child by name,
-rem so double-clicking this twice cannot stack a second macro.
-if exist boot.ps1 (
-  start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0boot.ps1" -Feed "%FEED%"
-  exit /b 0
-)
+taskkill /f /im geotam.exe >nul 2>&1
+taskkill /f /im rune_tool.exe >nul 2>&1
+taskkill /f /im autopatch.exe >nul 2>&1
 
-rem fallback when boot.ps1 is missing: patch, then start the pieces directly.
 if exist autopatch.exe autopatch.exe --base %FEED% >nul 2>&1
-set COORD=
-set JUMP=18
-set ATTACK=
-if exist watchdog.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "watchdog.ps1"
+
+if exist build\geotam.exe start "" /min "build\geotam.exe"
+if exist build\rune_tool.exe start "" /min "build\rune_tool.exe" --pid 0 --auto
+if exist captcha_solver.ps1 start "" /min powershell -NoProfile -ExecutionPolicy Bypass -File "captcha_solver.ps1"
+
 if exist maplebot.exe start "" "maplebot.exe"
-if not exist maplebot.exe if exist panel.ps1 start "MapleBot Status" powershell -NoProfile -ExecutionPolicy Bypass -File "panel.ps1"
