@@ -35,7 +35,7 @@ $text = $text.Replace('const string AppVersion = "' + $cur + '";', 'const string
 [IO.File]::WriteAllText($src, $text, (New-Object Text.UTF8Encoding($true)))
 
 Write-Host 'building...'
-& $csc /nologo /target:winexe /codepage:65001 /optimize+ /unsafe "/out:$exe" /reference:System.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll $src 2>&1 |
+& $csc /nologo /target:winexe /codepage:65001 /optimize+ /unsafe "/out:$exe" /reference:System.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll $src 2>&1 |
     Where-Object { $_ -notmatch 'warning CS0219|warning CS0649' } | ForEach-Object { Write-Host $_ }
 if ($LASTEXITCODE -ne 0) { throw 'build failed' }
 
