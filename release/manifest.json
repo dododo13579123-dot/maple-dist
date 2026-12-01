@@ -1,10 +1,15 @@
 {
-    "version":  "1.8.3",
+    "version":  "1.8.4",
     "files":  [
                   {
                       "path":  "autopatch.exe",
                       "sha256":  "99d0d2afe835ba0867d1fc8b0c8b80ca9938425591b295de7996e10755753c4d",
                       "size":  251904
+                  },
+                  {
+                      "path":  "boot.ps1",
+                      "sha256":  "2c0e2a712818d5a663743efe4b3671144dd19e7a75e8bc4149a2f65babcffce7",
+                      "size":  3518
                   },
                   {
                       "path":  "bootstrap.ps1",
@@ -73,8 +78,8 @@
                   },
                   {
                       "path":  "launch.cmd",
-                      "sha256":  "99dae6996d9c1b9131b8695ca6390f3df044b5694a59bf94c04cbce75b9f7107",
-                      "size":  821
+                      "sha256":  "20d361836ae633a363c26b89b70260e50b890492eff46774c5f0252cefcd54ab",
+                      "size":  921
                   },
                   {
                       "path":  "learn.ps1",
@@ -148,8 +153,8 @@
                   },
                   {
                       "path":  "supervisor.ps1",
-                      "sha256":  "613b0007a9d3a4a5ba0829c84fdf5034c7acb65eb0e03a2a9afcb012cae2bb0f",
-                      "size":  13429
+                      "sha256":  "6950a9b8a59702b597164fc3a772b36ec48e81f5526347b0cd5dbb79cf1eb7be",
+                      "size":  13772
                   },
                   {
                       "path":  "uninstall-buyer.ps1",
@@ -158,8 +163,8 @@
                   },
                   {
                       "path":  "watchdog.ps1",
-                      "sha256":  "30740c75cc59178a9ead8aae59e96ddfdcaf3dba12e6f7c1fd8298fa2b67c686",
-                      "size":  9077
+                      "sha256":  "b59f11ef6f011373a161679f7431ed56f015385041cc3ce5e15fa2737671af80",
+                      "size":  9415
                   },
                   {
                       "path":  "webui/panel.html",

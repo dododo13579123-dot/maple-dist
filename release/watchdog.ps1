@@ -18,6 +18,14 @@ param(
 
 $ErrorActionPreference = 'Continue'
 $root = $PSScriptRoot
+$__mtx = $null
+try {
+  $__c = $false
+  $__mtx = [System.Threading.Mutex]::new($false, 'Global\MapleBot.Watchdog', [ref]$__c)
+  $__ok = $false
+  try { $__ok = $__mtx.WaitOne(1000) } catch [System.Threading.AbandonedMutexException] { $__ok = $true }
+  if (-not $__ok) { Write-Host 'watchdog already running - exiting'; exit 0 }
+} catch { }
 $build = Join-Path $root 'build'
 try { (Get-Process -Id $PID).PriorityClass = 'BelowNormal' } catch { }
 $defaultFeed = 'https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/release/'

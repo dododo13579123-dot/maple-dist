@@ -56,6 +56,15 @@ public static class HotKey {
 "@
 
 # ---- 단일 인스턴스 보장 ---------------------------------------------------
+$__mtx = $null
+try {
+  $__c = $false
+  $__mtx = [System.Threading.Mutex]::new($false, 'Global\MapleBot.Supervisor', [ref]$__c)
+  $__ok = $false
+  try { $__ok = $__mtx.WaitOne(1000) } catch [System.Threading.AbandonedMutexException] { $__ok = $true }
+  if (-not $__ok) { Write-Host 'supervisor already running - exiting'; exit 0 }
+} catch { }
+
 $pidFile = Join-Path $root 'pid.txt'
 if (Test-Path $pidFile) {
   $old = 0
