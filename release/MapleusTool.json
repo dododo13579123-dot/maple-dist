@@ -1,9 +1,9 @@
 {
-    "version":  "1.2.1",
+    "version":  "1.2.2",
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "54fe1bc8f6710bec3102bfba8d1ceb61ed262e46c3b01e5a94e0b3b366818c62",
+                      "sha256":  "a0ff0449c21c2caddb2dfdc11f52e0068fc7aad5b1f673cd1320a5dde371f0fe",
                       "size":  81920
                   }
               ]
