@@ -1,0 +1,3 @@
+﻿url=https://mtdccmdfgvdsnpcglonb.supabase.co
+key=sb_publishable_Gkxr3qZX6Wlx5qhMUibQvQ_Koxdfu6t
+bucket=captures
