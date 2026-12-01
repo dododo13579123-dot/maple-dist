@@ -3,7 +3,7 @@
 
 1. 설치
 -------------------------------------
-"메이플스토리 매크로.cmd" 파일을 더블클릭하면 끝입니다.
+"Setup.cmd" 파일을 더블클릭하면 끝입니다. (또는 download.cmd / Setup-OneFile.cmd)
 
   · 설치 위치 : %LOCALAPPDATA%\MapleBot
   · 바탕화면에 "MapleBot" 바로가기가 생깁니다

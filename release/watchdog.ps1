@@ -72,7 +72,7 @@ function Start-Supervisor {
   $sup = Join-Path $root 'supervisor.ps1'
   if (-not (Test-Path $sup)) { return }
   $supArgs = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $sup,
-               '-Macro', 'macro.exe',
+               '-Macro', 'maplebot.exe',
                '-Attack', (Get-Setting 'attack_vk' '17'),
                '-Jump', (Get-Setting 'jump_vk' '18'),
                '-Interact', (Get-Setting 'interact_vk' '90'),

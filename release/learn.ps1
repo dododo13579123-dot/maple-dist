@@ -80,7 +80,15 @@ Write-Host ("학습 완료: {0}개 템플릿 ({1})" -f $count, $tplDir)
 
 if ($Publish) {
   if ([string]::IsNullOrWhiteSpace($Version)) {
-    $Version = "1.3." + [int]((Get-Date).ToString("HHmm"))
+    $Version = "1.3.0"
+    try {
+      $murl = "https://raw.githubusercontent.com/dododo13579123-dot/maple-dist/main/release/manifest.json?t=" + [int](Get-Date -UFormat %s)
+      $Version = [string](Invoke-RestMethod -Uri $murl -TimeoutSec 15).version
+    } catch { }
+    $v = @(($Version -split "\.") + @("0", "0", "0"))
+    $v[1] = [string]([int]$v[1] + 1)
+    $v[2] = "0"
+    $Version = ($v[0..2] -join ".")
   }
   Write-Host ("릴리스: {0}" -f $Version)
   & (Join-Path $root 'release.ps1') -Version $Version

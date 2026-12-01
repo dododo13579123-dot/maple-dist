@@ -329,7 +329,8 @@ $lastUpdate = Get-Date
       Write-Log ("auto-learn {0}s -> pause" -f $LearnSeconds)
       $id = Pause-Macro
       if ($Interact -ne 0) {
-        Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', '30', '--interact', "$Interact") ($LearnSeconds * 1000)
+        $learnMin = [Math]::Max(1, [int][Math]::Ceiling($LearnSeconds / 60.0))
+        Invoke-Child $rune @('--pid', '0', '--autolearn', '--minutes', "$learnMin", '--interact', "$Interact") ($LearnSeconds * 1000)
       }
       Resume-Macro $id
       $script:Stats.learn++; Save-Stats
