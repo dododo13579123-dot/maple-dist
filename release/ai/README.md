@@ -81,7 +81,13 @@ If the JSON disappears or is stale, it falls back to template matching.
 
 ## 6. Notes
 
-- The model is **not included**. You must train it on your own Mapleus screenshots.
+- Starter models are included in `ai/models/` (`crocodile.pt`, `stump.pt`, `wild_boar.pt`)
+  from the public MapleStoryAuto project. They are classic MapleStory/Artale models,
+  not Mapleus-specific; train your own `best.pt` for best accuracy.
+- The sidecar loads every `*.pt` when `best.pt` is absent. Once you train a Mapleus
+  model, `best.pt` takes priority.
+- YOLO execution needs Python + `ultralytics`. Without them, the C# AI button
+  silently uses template matching; no error is shown.
 - Keep the game window at a fixed size; the sidecar scales boxes to the C# frame.
 - Use `--preview` to see detections.
 - If Python is not on PATH, start the sidecar manually and leave the checkbox on.
