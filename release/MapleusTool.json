@@ -1,14 +1,14 @@
 {
-    "version":  "1.3.5",
+    "version":  "1.3.6",
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "20ac51f960b14a63e1fd35e567e6c2acc9011f5fa4cb4b0b80cb4914881313cb",
+                      "sha256":  "3a62513a8f16e1017c2e7bb98b1927d18d6cb5216c59e84a9c8911da9d711fd6",
                       "size":  126976
                   },
                   {
                       "path":  "Watchdog.exe",
-                      "sha256":  "c3f5cf9b8ab743a6feb53033cd884c642f8f7fa6c6ae7301332f205cba45b64c",
+                      "sha256":  "a3f5a3df6d68ba329371134c2de2336371744486bf25fffa9d3b728dfb5ee03d",
                       "size":  8704
                   },
                   {
@@ -18,13 +18,13 @@
                   },
                   {
                       "path":  "manual.txt",
-                      "sha256":  "6eac4b2c51de5a692f40c305327836633601e8b80fb9bc8b0ffd78fb79a5694d",
-                      "size":  10054
+                      "sha256":  "c8e0e3b07a0e23937af5702c5361c2775ff52e1d6aad72b22e56a89c26957211",
+                      "size":  10374
                   },
                   {
                       "path":  "ai/README.md",
-                      "sha256":  "3cab10a9ca651559095c01ed54f95c0321e526ee2c60a6d155aa9a01220be901",
-                      "size":  2132
+                      "sha256":  "1108b5c78e3fcaa6db27e20ac469863c6229a75ae997035e2af1ba7646997af2",
+                      "size":  2543
                   },
                   {
                       "path":  "ai/requirements.txt",
