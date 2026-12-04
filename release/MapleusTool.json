@@ -1,14 +1,14 @@
 {
-    "version":  "1.3.1",
+    "version":  "1.3.2",
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "0a572ccb99f4e9762f43420a0afc699aea5e59d42d26715d284629cdb36a3c8b",
+                      "sha256":  "64ca3abac10ba87d2f8a2486bb7f0261331313617788d460eb0ac3f7c8f107dc",
                       "size":  126464
                   },
                   {
                       "path":  "Watchdog.exe",
-                      "sha256":  "d7546fbfe835a78cbb96ca8b9fad66a1120e8837e45d92f3ebf84b7bbf5dd31a",
+                      "sha256":  "d10ceb3d6b6b41f44a1686a345861af4f4207731337f1ddcc1c0f0076a7eba6a",
                       "size":  8704
                   },
                   {
