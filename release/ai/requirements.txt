@@ -1,0 +1,7 @@
+ultralytics>=8.2
+opencv-python>=4.9
+mss>=9.0
+numpy>=1.26
+pywin32>=306
+psutil>=5.9
+PyYAML>=6.0
