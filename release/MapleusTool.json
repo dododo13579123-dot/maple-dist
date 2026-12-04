@@ -1,15 +1,55 @@
 {
-    "version":  "1.2.33",
+    "version":  "1.3.1",
     "files":  [
                   {
                       "path":  "MapleusTool.exe",
-                      "sha256":  "a8044aa390a57333f08fc620471033290a09adc1361d5604f9f9104738eec357",
-                      "size":  106496
+                      "sha256":  "0a572ccb99f4e9762f43420a0afc699aea5e59d42d26715d284629cdb36a3c8b",
+                      "size":  126464
+                  },
+                  {
+                      "path":  "Watchdog.exe",
+                      "sha256":  "d7546fbfe835a78cbb96ca8b9fad66a1120e8837e45d92f3ebf84b7bbf5dd31a",
+                      "size":  8704
                   },
                   {
                       "path":  "ocr.ps1",
                       "sha256":  "3c4fe79a2dcad6a02cfb38a48c226812520bf2bfa50fde70513264bd24c8c76d",
                       "size":  10759
+                  },
+                  {
+                      "path":  "manual.txt",
+                      "sha256":  "6eac4b2c51de5a692f40c305327836633601e8b80fb9bc8b0ffd78fb79a5694d",
+                      "size":  10054
+                  },
+                  {
+                      "path":  "ai/README.md",
+                      "sha256":  "3cab10a9ca651559095c01ed54f95c0321e526ee2c60a6d155aa9a01220be901",
+                      "size":  2132
+                  },
+                  {
+                      "path":  "ai/requirements.txt",
+                      "sha256":  "20bda1f5ce4cae9389c13d1677aa365587ceba8a2b4e0f241f87526dcae0b3ac",
+                      "size":  94
+                  },
+                  {
+                      "path":  "ai/winutil.py",
+                      "sha256":  "20947d9871d6d3dfe0b5f0e9db01b7aac971aabf4dfe9913bcb703f4f5362f30",
+                      "size":  1845
+                  },
+                  {
+                      "path":  "ai/capture.py",
+                      "sha256":  "d3126decbf17a62f92ebeecff2fd150b6fc86e03d2fa269b805a90ed9e274190",
+                      "size":  1623
+                  },
+                  {
+                      "path":  "ai/yolo_sidecar.py",
+                      "sha256":  "20a3060a6a3f59d764905c43629ada80472cd2c1b8fb127b08e6b7cc5e5e5d7d",
+                      "size":  6186
+                  },
+                  {
+                      "path":  "ai/train.py",
+                      "sha256":  "87bb40940c04074650befd04fabb3f694c65c6857c570767485cdf9301574e73",
+                      "size":  1715
                   }
               ]
 }
